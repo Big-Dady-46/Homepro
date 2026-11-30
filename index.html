@@ -1395,6 +1395,18 @@ a, button, .btn, input, textarea, select, input[type="submit"],
     padding-top: 70px !important;
 }
 
+
+@keyframes apnaHeroIn {
+    0% { opacity: 0; transform: translateY(26px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.about-breadcrumb, .services-breadcrumb, .projects-breadcrumb, .blog-breadcrumb, .contact-breadcrumb {
+    animation: apnaHeroIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+.about-hero-title, .services-hero-title, .projects-hero-title, .blog-hero-title, .contact-hero-title {
+    animation: apnaHeroIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
 /* 6. Scroll Entrance Animation System (Banner, Custom Sections, Footer) */
 .apna-reveal {
     opacity: 0;
@@ -4594,39 +4606,111 @@ var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false
 
 <script id="apna-entrance-animations">
 document.addEventListener('DOMContentLoaded', function() {
-    // Target banner, custom sections, and footer elements for smooth entrance reveal
-    const targets = document.querySelectorAll(
-        '.fx-experience-banner .fx-exp-content > *, ' +
-        '.fx-experience-banner .fx-stat-card, ' +
-        '#why-choose-us .why-choose-left, ' +
-        '#why-choose-us .why-choose-right, ' +
-        '#key-features .kf-top-left, ' +
-        '#key-features .kf-top-right, ' +
-        '#key-features .kf-stat-block, ' +
-        '#key-features .kf-image-col, ' +
-        '#simple-steps .theme-title, ' +
-        '#simple-steps .step-card, ' +
+    const selectors = [
+        '.theme-title',
+        '.elementor-element-adb99f1 .e-con-inner > *',
+        '.elementor-element-64ee935 .service-item',
+        '.elementor-element-82c0fe4 .portfolio-item',
+        '.elementor-element-eedccf6 .e-con-inner > *',
+        '.elementor-element-b71e4af .post-item, .elementor-element-b71e4af article, .elementor-element-b71e4af .blog-item',
+        '.fx-experience-banner .fx-exp-content > *',
+        '.fx-experience-banner .fx-stat-card',
+        '#why-choose-us .why-choose-left',
+        '#why-choose-us .why-choose-right',
+        '#key-features .kf-top-left',
+        '#key-features .kf-top-right',
+        '#key-features .kf-stat-block',
+        '#key-features .kf-image-col',
+        '#simple-steps .step-card',
+        '#about-who-we-are .about-who-left',
+        '#about-who-we-are .about-who-right',
+        '#projects-showcase .proj-clean-card',
+        '#projects-experts-sec .proj-experts-collage',
+        '#projects-experts-sec .proj-experts-content',
+        '.contact-info-col',
+        '.contact-form-col',
         '#colophon .elementor-element-39c6e09'
-    );
+    ];
 
-    if (!targets.length) return;
-
-    targets.forEach((el, idx) => {
-        el.classList.add('apna-reveal');
-        const mod = idx % 4;
-        if (mod > 0) el.classList.add('apna-delay-' + mod);
-    });
-
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('apna-visible');
-                obs.unobserve(entry.target);
+    const seen = new Set();
+    const targets = [];
+    selectors.forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+            if (!seen.has(el)) {
+                seen.add(el);
+                targets.push(el);
             }
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    });
 
-    targets.forEach(el => observer.observe(el));
+    if (targets.length) {
+        targets.forEach((el, idx) => {
+            el.classList.add('apna-reveal');
+            const mod = idx % 4;
+            if (mod > 0) el.classList.add('apna-delay-' + mod);
+        });
+
+        const revealObs = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('apna-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+        targets.forEach(el => revealObs.observe(el));
+    }
+
+    // Universal Scroll-Triggered Number Counter (25+, 30+, 99.9%, 15,000+, 15K+, 24/7)
+    const numEls = document.querySelectorAll('.about-big-text, .about-who-num, .proj-exp-num, .fx-stat-num, .kf-stat-num');
+    numEls.forEach(el => {
+        if (el.dataset.counterDone) return;
+        const firstNode = Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.trim().length > 0);
+        if (!firstNode) return;
+        const raw = firstNode.textContent.trim();
+        const m = raw.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
+        if (!m) return;
+        const numStr = m[1];
+        const suffix = m[2] || '';
+        const hasComma = numStr.includes(',');
+        const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+        const targetVal = parseFloat(numStr.replace(/,/g, ''));
+        if (isNaN(targetVal)) return;
+
+        el.dataset.counterTarget = targetVal;
+        el.dataset.counterDecimals = decimals;
+        el.dataset.counterComma = hasComma ? '1' : '0';
+        el.dataset.counterSuffix = suffix;
+        firstNode.textContent = (0).toFixed(decimals) + suffix;
+
+        const cObs = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting || el.dataset.counterDone) return;
+                el.dataset.counterDone = '1';
+                obs.unobserve(el);
+                const start = performance.now();
+                const dur = 1400;
+                function tick(now) {
+                    const t = Math.min(1, (now - start) / dur);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    const cur = targetVal * eased;
+                    let formatted = decimals > 0 ? cur.toFixed(decimals) : Math.round(cur).toString();
+                    if (hasComma) {
+                        const parts = formatted.split('.');
+                        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                        formatted = parts.join('.');
+                    }
+                    firstNode.textContent = formatted + suffix;
+                    if (t < 1) requestAnimationFrame(tick);
+                    else firstNode.textContent = raw;
+                }
+                requestAnimationFrame(tick);
+            });
+        }, { threshold: 0.25 });
+
+        cObs.observe(el);
+    });
 });
 </script>
 
