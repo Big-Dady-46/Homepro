@@ -1407,6 +1407,29 @@ a, button, .btn, input, textarea, select, input[type="submit"],
     animation: apnaHeroIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
+
+@keyframes apnaBannerBgZoom {
+    0% { transform: scale(1.12); opacity: 0.75; }
+    100% { transform: scale(1.0); opacity: 1; }
+}
+@keyframes apnaClipBottom {
+    0% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateY(24px) scale(1.06); }
+    100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0) scale(1); }
+}
+@keyframes apnaCircleScale {
+    0% { opacity: 0; clip-path: circle(0% at 50% 50%); transform: scale(0.88); }
+    100% { opacity: 1; clip-path: circle(120% at 50% 50%); transform: scale(1); }
+}
+.about-hero-bg, .services-hero-bg, .projects-hero-bg, .blog-hero-bg, .contact-hero-bg {
+    animation: apnaBannerBgZoom 7s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+.about-breadcrumb, .services-breadcrumb, .projects-breadcrumb, .blog-breadcrumb, .contact-breadcrumb {
+    animation: apnaCircleScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both !important;
+}
+.about-hero-title, .services-hero-title, .projects-hero-title, .blog-hero-title, .contact-hero-title {
+    animation: apnaClipBottom 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both !important;
+}
+
 /* 6. Scroll Entrance Animation System (Banner, Custom Sections, Footer) */
 .apna-reveal {
     opacity: 0;

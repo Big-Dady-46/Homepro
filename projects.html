@@ -1407,6 +1407,29 @@ a, button, .btn, input, textarea, select, input[type="submit"],
     animation: apnaHeroIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
+
+@keyframes apnaBannerBgZoom {
+    0% { transform: scale(1.12); opacity: 0.75; }
+    100% { transform: scale(1.0); opacity: 1; }
+}
+@keyframes apnaClipBottom {
+    0% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateY(24px) scale(1.06); }
+    100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0) scale(1); }
+}
+@keyframes apnaCircleScale {
+    0% { opacity: 0; clip-path: circle(0% at 50% 50%); transform: scale(0.88); }
+    100% { opacity: 1; clip-path: circle(120% at 50% 50%); transform: scale(1); }
+}
+.about-hero-bg, .services-hero-bg, .projects-hero-bg, .blog-hero-bg, .contact-hero-bg {
+    animation: apnaBannerBgZoom 7s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+.about-breadcrumb, .services-breadcrumb, .projects-breadcrumb, .blog-breadcrumb, .contact-breadcrumb {
+    animation: apnaCircleScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both !important;
+}
+.about-hero-title, .services-hero-title, .projects-hero-title, .blog-hero-title, .contact-hero-title {
+    animation: apnaClipBottom 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both !important;
+}
+
 /* 6. Scroll Entrance Animation System (Banner, Custom Sections, Footer) */
 .apna-reveal {
     opacity: 0;
@@ -1645,6 +1668,20 @@ a, button, .btn, input, textarea, select, input[type="submit"],
     gap: 10px;
     flex: 1;
 }
+
+.proj-clean-sub {
+    margin-bottom: 6px !important;
+    padding-bottom: 6px !important;
+}
+.proj-clean-sub h6 {
+    font-size: 12.5px !important;
+    letter-spacing: 1.8px !important;
+}
+.proj-clean-sub h6::after {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+}
+
 .proj-clean-badge {
     display: inline-block;
     padding: 4px 12px;
@@ -1948,7 +1985,7 @@ a, button, .btn, input, textarea, select, input[type="submit"],
                     <img src="assets/images/media-39.jpg" alt="AC Service &amp; Repair">
                 </div>
                 <div class="proj-clean-body">
-                    <span class="proj-clean-badge">Air Conditioning</span>
+                    <div class="ht-subtitle proj-clean-sub"><h6>Air Conditioning</h6></div>
                     <h3 class="proj-clean-title">AC Service &amp; Repair</h3>
                 </div>
             </a>
@@ -1958,7 +1995,7 @@ a, button, .btn, input, textarea, select, input[type="submit"],
                     <img src="assets/images/media-37.jpg" alt="Wiring &amp; Switch Repair">
                 </div>
                 <div class="proj-clean-body">
-                    <span class="proj-clean-badge">Electrical</span>
+                    <div class="ht-subtitle proj-clean-sub"><h6>Electrical</h6></div>
                     <h3 class="proj-clean-title">Wiring &amp; Switch Repair</h3>
                 </div>
             </a>
@@ -1968,7 +2005,7 @@ a, button, .btn, input, textarea, select, input[type="submit"],
                     <img src="assets/images/media-41.jpg" alt="Home Repairs &amp; Fixes">
                 </div>
                 <div class="proj-clean-body">
-                    <span class="proj-clean-badge">General</span>
+                    <div class="ht-subtitle proj-clean-sub"><h6>General</h6></div>
                     <h3 class="proj-clean-title">Home Repairs &amp; Fixes</h3>
                 </div>
             </a>
@@ -1978,7 +2015,7 @@ a, button, .btn, input, textarea, select, input[type="submit"],
                     <img src="assets/images/media-35.jpg" alt="Faucet Leak Repair">
                 </div>
                 <div class="proj-clean-body">
-                    <span class="proj-clean-badge">Plumbing</span>
+                    <div class="ht-subtitle proj-clean-sub"><h6>Plumbing</h6></div>
                     <h3 class="proj-clean-title">Faucet Leak Repair</h3>
                 </div>
             </a>
