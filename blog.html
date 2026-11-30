@@ -1430,21 +1430,6 @@ a, button, .btn, input, textarea, select, input[type="submit"],
     animation: apnaClipBottom 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both !important;
 }
 
-/* 6. Scroll Entrance Animation System (Banner, Custom Sections, Footer) */
-.apna-reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity var(--apna-ease), transform var(--apna-ease) !important;
-    will-change: opacity, transform;
-}
-.apna-reveal.apna-visible {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-}
-.apna-delay-1 { transition-delay: 0.08s !important; }
-.apna-delay-2 { transition-delay: 0.16s !important; }
-.apna-delay-3 { transition-delay: 0.24s !important; }
-.apna-delay-4 { transition-delay: 0.32s !important; }
 
 /* Blog Page Compact Centered Banner & Scroll Reveal Heading */
 .blog-hero-banner, .blog-intro-heading-sec, .blog-intro-heading-sec * {
@@ -1599,6 +1584,43 @@ body footer#colophon {
     display: none !important;
     content: none !important;
 }
+
+
+
+/* ===== UNIVERSAL DIRECTIONAL ENTRANCE ANIMATIONS ===== */
+.apna-reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.72s cubic-bezier(0.22,1,0.36,1), transform 0.72s cubic-bezier(0.22,1,0.36,1) !important;
+    will-change: opacity, transform;
+}
+.apna-reveal.apna-from-left {
+    transform: translateX(-48px) !important;
+}
+.apna-reveal.apna-from-right {
+    transform: translateX(48px) !important;
+}
+.apna-reveal.apna-from-up {
+    transform: translateY(-36px) !important;
+}
+.apna-reveal.apna-clip-reveal {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(28px) !important;
+    transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1), transform 0.85s cubic-bezier(0.22,1,0.36,1), clip-path 0.85s cubic-bezier(0.22,1,0.36,1) !important;
+}
+.apna-reveal.apna-visible {
+    opacity: 1 !important;
+    transform: translate(0,0) !important;
+}
+.apna-reveal.apna-clip-reveal.apna-visible {
+    clip-path: inset(0 0 0 0) !important;
+}
+.apna-delay-1 { transition-delay: 0.08s !important; }
+.apna-delay-2 { transition-delay: 0.16s !important; }
+.apna-delay-3 { transition-delay: 0.24s !important; }
+.apna-delay-4 { transition-delay: 0.32s !important; }
+.apna-delay-5 { transition-delay: 0.40s !important; }
+.apna-delay-6 { transition-delay: 0.48s !important; }
 </style>
 <style id="orig-footer-css">
 .elementor-17089 .elementor-element.elementor-element-dc02960{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--gap:50px 50px;--row-gap:50px;--column-gap:50px;--overflow:hidden;--overlay-opacity:0.02;--border-radius:30px 30px 0px 0px;--padding-top:100px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--z-index:9;}.elementor-17089 .elementor-element.elementor-element-dc02960::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-background-video-container::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .e-con-inner > .elementor-background-video-container::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-background-slideshow::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .e-con-inner > .elementor-background-slideshow::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-motion-effects-container > .elementor-motion-effects-layer::before{background-image:url("assets/images/media-4.png");--background-overlay:'';background-position:center center;background-repeat:no-repeat;background-size:cover;}.elementor-17089 .elementor-element.elementor-element-39c6e09{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--gap:50px 50px;--row-gap:50px;--column-gap:50px;--border-radius:30px 30px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-ab9e329{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-78c54be{--display:flex;--border-radius:12px 12px 12px 12px;--padding-top:30px;--padding-bottom:30px;--padding-left:30px;--padding-right:30px;}.elementor-17089 .elementor-element.elementor-element-7c7b549 .ht-site-logo img{max-width:220px;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}.elementor-17089 .elementor-element.elementor-element-8794f2f{column-gap:0px;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item .working-day{font-size:14px;font-weight:500;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item .working-time{font-size:14px;font-weight:600;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item{border-style:solid;border-width:0px 0px 1px 0px;border-color:#DCDCDC;padding:10px 0px 10px 0px;}.elementor-17089 .elementor-element.elementor-element-22ba987{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-01220d8{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--padding-top:0px;--padding-bottom:40px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-e021640{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-db51720 .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-1877673 .main-nav > ul > li > a, .elementor-17089 .elementor-element.elementor-element-1877673 .footer-menu > li > a{color:#FFFFFF;}.elementor-17089 .elementor-element.elementor-element-421e37f{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-4e0c60b .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-7ad9ab1 .main-nav > ul > li > a, .elementor-17089 .elementor-element.elementor-element-7ad9ab1 .footer-menu > li > a{color:#FFFFFF;}.elementor-17089 .elementor-element.elementor-element-7d2a5b9{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-e5f42e4 .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-ab6e5f9{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--gap:30px 30px;--row-gap:30px;--column-gap:30px;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-text{line-height:20px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-0cdb95c{--display:flex;}.elementor-17089 .elementor-element.elementor-element-b7b293d span{color:#FFFFFF;font-size:100px;font-weight:500;text-transform:uppercase;line-height:100px;}.elementor-17089 .elementor-element.elementor-element-b7b293d i{color:#FFFFFF;font-size:50px;}.elementor-17089 .elementor-element.elementor-element-d8ad5fa{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-a12878f{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:center;--align-items:center;--border-radius:30px 30px 0px 0px;--padding-top:20px;--padding-bottom:20px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-a12878f.e-con{--align-self:center;}.elementor-widget-divider{--divider-color:var( --e-global-color-secondary );}.elementor-widget-divider .elementor-divider__text{color:var( --e-global-color-secondary );font-family:var( --e-global-typography-secondary-font-family ), Sans-serif;font-weight:var( --e-global-typography-secondary-font-weight );}.elementor-widget-divider.elementor-view-stacked .elementor-icon{background-color:var( --e-global-color-secondary );}.elementor-widget-divider.elementor-view-framed .elementor-icon, .elementor-widget-divider.elementor-view-default .elementor-icon{color:var( --e-global-color-secondary );border-color:var( --e-global-color-secondary );}.elementor-widget-divider.elementor-view-framed .elementor-icon, .elementor-widget-divider.elementor-view-default .elementor-icon svg{fill:var( --e-global-color-secondary );}.elementor-17089 .elementor-element.elementor-element-ae79260{--divider-border-style:solid;--divider-color:#00000000;--divider-border-width:30px;width:var( --container-widget-width, 30px );max-width:30px;--container-widget-width:30px;--container-widget-flex-grow:0;bottom:0%;z-index:9;}.elementor-17089 .elementor-element.elementor-element-ae79260 > .elementor-widget-container{background-color:transparent;background-image:radial-gradient(at top left, #FFFFFF00 70%, #FFFFFF 72%);}body:not(.rtl) .elementor-17089 .elementor-element.elementor-element-ae79260{left:-30px;}body.rtl .elementor-17089 .elementor-element.elementor-element-ae79260{right:-30px;}.elementor-17089 .elementor-element.elementor-element-ae79260 .elementor-divider-separator{width:100%;}.elementor-17089 .elementor-element.elementor-element-01970d5{--divider-border-style:solid;--divider-color:#00000000;--divider-border-width:30px;width:var( --container-widget-width, 30px );max-width:30px;--container-widget-width:30px;--container-widget-flex-grow:0;bottom:0px;z-index:9;}.elementor-17089 .elementor-element.elementor-element-01970d5 > .elementor-widget-container{background-color:transparent;background-image:radial-gradient(at top right, #FFFFFF00 70%, #FFFFFF 72%);}body:not(.rtl) .elementor-17089 .elementor-element.elementor-element-01970d5{right:-30px;}body.rtl .elementor-17089 .elementor-element.elementor-element-01970d5{left:-30px;}.elementor-17089 .elementor-element.elementor-element-01970d5 .elementor-divider-separator{width:100%;}.elementor-17089 .elementor-element.elementor-element-129ed27{width:initial;max-width:initial;text-align:center;font-family:"Roboto", Sans-serif;font-weight:500;color:#0F1E4C;}.elementor-17089 .elementor-element.elementor-element-129ed27 p{margin-block-end:0px;}@media(min-width:768px){.elementor-17089 .elementor-element.elementor-element-ab9e329{--width:30%;}.elementor-17089 .elementor-element.elementor-element-22ba987{--width:70%;}.elementor-17089 .elementor-element.elementor-element-e021640{--width:25%;}.elementor-17089 .elementor-element.elementor-element-421e37f{--width:25%;}.elementor-17089 .elementor-element.elementor-element-7d2a5b9{--width:50%;}.elementor-17089 .elementor-element.elementor-element-a12878f{--width:50%;}}@media(max-width:1024px) and (min-width:768px){.elementor-17089 .elementor-element.elementor-element-ab9e329{--width:100%;}.elementor-17089 .elementor-element.elementor-element-22ba987{--width:100%;}.elementor-17089 .elementor-element.elementor-element-a12878f{--width:60%;}}@media(max-width:1366px){.elementor-17089 .elementor-element.elementor-element-39c6e09{--gap:30px 30px;--row-gap:30px;--column-gap:30px;}.elementor-17089 .elementor-element.elementor-element-ab6e5f9{--gap:20px 20px;--row-gap:20px;--column-gap:20px;}}@media(max-width:1024px){.elementor-17089 .elementor-element.elementor-element-dc02960{--padding-top:100px;--padding-bottom:0px;--padding-left:20px;--padding-right:20px;}.elementor-17089 .elementor-element.elementor-element-39c6e09{--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-7c7b549 .ht-site-logo img{max-width:200px;}}@media(max-width:767px){.elementor-17089 .elementor-element.elementor-element-b7b293d span{font-size:70px;line-height:70px;}.elementor-17089 .elementor-element.elementor-element-b7b293d i{font-size:40px;}}
@@ -2741,113 +2763,227 @@ var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false
 
 
 <script id="apna-entrance-animations">
+(function(){
 document.addEventListener('DOMContentLoaded', function() {
-    const selectors = [
-        '.theme-title',
-        '.elementor-element-adb99f1 .e-con-inner > *',
-        '.elementor-element-64ee935 .service-item',
-        '.elementor-element-82c0fe4 .portfolio-item',
-        '.elementor-element-eedccf6 .e-con-inner > *',
-        '.elementor-element-b71e4af .post-item, .elementor-element-b71e4af article, .elementor-element-b71e4af .blog-item',
-        '.fx-experience-banner .fx-exp-content > *',
-        '.fx-experience-banner .fx-stat-card',
-        '#why-choose-us .why-choose-left',
-        '#why-choose-us .why-choose-right',
-        '#key-features .kf-top-left',
-        '#key-features .kf-top-right',
-        '#key-features .kf-stat-block',
-        '#key-features .kf-image-col',
-        '#simple-steps .step-card',
-        '#about-who-we-are .about-who-left',
-        '#about-who-we-are .about-who-right',
-        '#projects-showcase .proj-clean-card',
-        '#projects-experts-sec .proj-experts-collage',
-        '#projects-experts-sec .proj-experts-content',
-        '.contact-info-col',
-        '.contact-form-col',
-        '#colophon .elementor-element-39c6e09'
-    ];
 
-    const seen = new Set();
-    const targets = [];
-    selectors.forEach(sel => {
-        document.querySelectorAll(sel).forEach(el => {
-            if (!seen.has(el)) {
-                seen.add(el);
-                targets.push(el);
+    var seen = new Set();
+    var revealObs = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('apna-visible');
+                obs.unobserve(entry.target);
             }
         });
-    });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
 
-    if (targets.length) {
-        targets.forEach((el, idx) => {
+    function collect(sel, dirClass, delaySec) {
+        document.querySelectorAll(sel).forEach(function(el) {
+            if (seen.has(el)) return;
+            seen.add(el);
             el.classList.add('apna-reveal');
-            const mod = idx % 4;
-            if (mod > 0) el.classList.add('apna-delay-' + mod);
+            if (dirClass) el.classList.add(dirClass);
+            if (delaySec) el.style.transitionDelay = delaySec + 's';
+            revealObs.observe(el);
         });
-
-        const revealObs = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('apna-visible');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-
-        targets.forEach(el => revealObs.observe(el));
     }
 
-    // Universal Scroll-Triggered Number Counter (25+, 30+, 99.9%, 15,000+, 15K+, 24/7)
-    const numEls = document.querySelectorAll('.about-big-text, .about-who-num, .proj-exp-num, .fx-stat-num, .kf-stat-num');
-    numEls.forEach(el => {
-        if (el.dataset.counterDone) return;
-        const firstNode = Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.trim().length > 0);
-        if (!firstNode) return;
-        const raw = firstNode.textContent.trim();
-        const m = raw.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
-        if (!m) return;
-        const numStr = m[1];
-        const suffix = m[2] || '';
-        const hasComma = numStr.includes(',');
-        const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-        const targetVal = parseFloat(numStr.replace(/,/g, ''));
-        if (isNaN(targetVal)) return;
+    function collectGrid(sel, dirClass) {
+        document.querySelectorAll(sel).forEach(function(el, idx) {
+            if (seen.has(el)) return;
+            seen.add(el);
+            el.classList.add('apna-reveal');
+            if (dirClass) el.classList.add(dirClass);
+            el.style.transitionDelay = ((idx % 6) * 0.09) + 's';
+            revealObs.observe(el);
+        });
+    }
 
+    /* ================================================================
+       1. SCROLL-REVEAL HEADINGS (Home-style clip + slide entrance on load/view)
+    ================================================================ */
+    collect('#aboutScrollHeading, #servicesScrollHeading, #projectsScrollHeading, #blogScrollHeading, .about-scroll-heading, .services-scroll-heading, .projects-scroll-heading, .blog-scroll-heading', 'apna-clip-reveal', 0.15);
+
+    /* ================================================================
+       2. ALL SECTION HEADINGS (.theme-title) ON EVERY PAGE
+    ================================================================ */
+    document.querySelectorAll('.theme-title').forEach(function(block) {
+        var sub = block.querySelector('.ht-subtitle, .faltu-sub-title, .sub-title');
+        var h = block.querySelector('h1, h2, h3');
+        var p = block.querySelector('p');
+        if (sub && !seen.has(sub)) {
+            seen.add(sub);
+            sub.classList.add('apna-reveal', 'apna-from-left');
+            revealObs.observe(sub);
+        }
+        if (h && !seen.has(h)) {
+            seen.add(h);
+            h.classList.add('apna-reveal', 'apna-clip-reveal');
+            h.style.transitionDelay = '0.1s';
+            revealObs.observe(h);
+        }
+        if (p && !seen.has(p)) {
+            seen.add(p);
+            p.classList.add('apna-reveal');
+            p.style.transitionDelay = '0.2s';
+            revealObs.observe(p);
+        }
+    });
+
+    /* ================================================================
+       3. INDEX PAGE SECTIONS
+    ================================================================ */
+    collect('.elementor-element-adb99f1 .e-con-inner > div:first-child', 'apna-from-left');
+    collect('.elementor-element-adb99f1 .e-con-inner > div:last-child', 'apna-from-right');
+    collectGrid('.elementor-element-adb99f1 .e-con-inner > *');
+
+    collectGrid('.elementor-element-64ee935 .service-item');
+    collectGrid('.service-item');
+
+    collect('.why-choose-us-section .why-choose-left', 'apna-from-left');
+    collect('.why-choose-us-section .why-choose-right', 'apna-from-right');
+    collectGrid('.why-choose-us-section .why-clean-list li');
+
+    collect('.key-features-section .kf-top-left', 'apna-from-left');
+    collect('.key-features-section .kf-top-right', 'apna-from-right');
+    collect('.key-features-section .kf-image-col', 'apna-from-left');
+    collectGrid('.key-features-section .kf-feat-item');
+    collectGrid('.key-features-section .kf-stat-block', 'apna-from-right');
+
+    collectGrid('.simple-steps-section .step-card');
+
+    collect('.fx-experience-banner .fx-exp-left', 'apna-from-left');
+    collect('.fx-experience-banner .fx-exp-right', 'apna-from-right');
+    collect('.fx-experience-banner .fx-exp-content > h2', 'apna-from-left');
+    collect('.fx-experience-banner .fx-exp-content > p');
+    collectGrid('.fx-experience-banner .fx-stat-card');
+
+    collectGrid('.elementor-element-82c0fe4 .portfolio-item');
+    collectGrid('.portfolio-item');
+
+    collect('.elementor-element-0c49499 .e-con-inner > *', 'apna-from-left');
+    collectGrid('.elementor-element-eedccf6 .e-con-inner > *');
+
+    collectGrid('.elementor-element-6c2aa43 .testimonial');
+    collect('.elementor-element-6c2aa43 .swiper', '');
+
+    collectGrid('.elementor-element-b71e4af .post-item');
+    collectGrid('.post-item');
+
+    /* ================================================================
+       4. ABOUT PAGE SECTIONS
+    ================================================================ */
+    collect('.about-who-section .about-who-left', 'apna-from-left');
+    collect('.about-who-section .about-who-right', 'apna-from-right');
+    collect('.about-who-photo-wrap', 'apna-from-right', 0.15);
+    collect('.elementor-element-4b2d1f8 .team-swiper-slider', '');
+    collectGrid('.team-swiper .swiper-slide');
+
+    /* ================================================================
+       5. SERVICES PAGE SECTIONS
+    ================================================================ */
+    collectGrid('.featured-item');
+    collect('.services-why-left', 'apna-from-left');
+    collect('.services-why-right', 'apna-from-right');
+
+    /* ================================================================
+       6. PROJECTS PAGE SECTIONS
+    ================================================================ */
+    collectGrid('.projects-showcase-sec .proj-clean-card');
+    collectGrid('.proj-clean-card');
+    collect('.proj-experts-section .proj-experts-collage', 'apna-from-left');
+    collect('.proj-experts-section .proj-experts-content', 'apna-from-right');
+    collectGrid('.proj-checks-grid .proj-check-item');
+    collectGrid('.proj-exp-stats > *');
+
+    /* ================================================================
+       7. BLOG PAGE SECTIONS
+    ================================================================ */
+    collectGrid('.blog-post-card');
+    collect('.blog-sidebar', 'apna-from-right');
+    collectGrid('.reviews-grid .review-card');
+
+    /* ================================================================
+       8. CONTACT PAGE SECTIONS
+    ================================================================ */
+    collect('.contact-main-sec .contact-info-col', 'apna-from-left');
+    collect('.contact-main-sec .contact-form-col', 'apna-from-right');
+    collectGrid('.contact-info-col .contact-info-card, .contact-info-col li');
+
+    /* ================================================================
+       9. BUTTONS & CTA WRAPPERS
+    ================================================================ */
+    collectGrid('.faltu-btn-wrap, .elementor-widget-button');
+
+    /* ================================================================
+       10. FOOTER (ALL PAGES)
+    ================================================================ */
+    collect('#colophon .elementor-element-39c6e09', '');
+    collectGrid('#colophon .e-con-inner > .e-con-child');
+
+    /* ================================================================
+       11. CATCH-ALL: Any remaining visible section children
+    ================================================================ */
+    document.querySelectorAll('main .e-parent:not(.elementor-element-868c1c6):not(.elementor-element-d5b5ee7) > .e-con-inner > div, section:not([class*="hero-banner"]) > div > div').forEach(function(el) {
+        if (seen.has(el)) return;
+        if (el.closest('#masthead') || el.closest('#ht-sidenav') || el.closest('#colophon')) return;
+        if (el.querySelector('.apna-reveal')) return;
+        seen.add(el);
+        el.classList.add('apna-reveal');
+        revealObs.observe(el);
+    });
+
+    /* ================================================================
+       12. UNIVERSAL SCROLL-TRIGGERED NUMBER COUNTER
+    ================================================================ */
+    var numEls = document.querySelectorAll(
+        '.about-big-text, .about-who-num, .proj-exp-num, .fx-stat-num, .kf-stat-num, [data-counter]'
+    );
+    numEls.forEach(function(el) {
+        if (el.dataset.counterDone) return;
+        var firstNode = Array.from(el.childNodes).find(function(n){
+            return n.nodeType === 3 && n.textContent.trim().length > 0;
+        });
+        if (!firstNode) return;
+        var raw = firstNode.textContent.trim();
+        var m = raw.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
+        if (!m) return;
+        var numStr = m[1], suffix = m[2] || '';
+        var hasComma = numStr.includes(',');
+        var decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
+        var targetVal = parseFloat(numStr.replace(/,/g,''));
+        if (isNaN(targetVal)) return;
         el.dataset.counterTarget = targetVal;
         el.dataset.counterDecimals = decimals;
         el.dataset.counterComma = hasComma ? '1' : '0';
         el.dataset.counterSuffix = suffix;
         firstNode.textContent = (0).toFixed(decimals) + suffix;
-
-        const cObs = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
+        var cObs = new IntersectionObserver(function(entries, obs) {
+            entries.forEach(function(entry) {
                 if (!entry.isIntersecting || el.dataset.counterDone) return;
                 el.dataset.counterDone = '1';
                 obs.unobserve(el);
-                const start = performance.now();
-                const dur = 1400;
+                var t0 = performance.now(), dur = 1600;
                 function tick(now) {
-                    const t = Math.min(1, (now - start) / dur);
-                    const eased = 1 - Math.pow(1 - t, 3);
-                    const cur = targetVal * eased;
-                    let formatted = decimals > 0 ? cur.toFixed(decimals) : Math.round(cur).toString();
+                    var t = Math.min(1,(now-t0)/dur);
+                    var eased = 1 - Math.pow(1-t,3);
+                    var cur = targetVal * eased;
+                    var fmt = decimals > 0 ? cur.toFixed(decimals) : Math.round(cur).toString();
                     if (hasComma) {
-                        const parts = formatted.split('.');
-                        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-                        formatted = parts.join('.');
+                        var parts = fmt.split('.');
+                        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+                        fmt = parts.join('.');
                     }
-                    firstNode.textContent = formatted + suffix;
+                    firstNode.textContent = fmt + suffix;
                     if (t < 1) requestAnimationFrame(tick);
-                    else firstNode.textContent = raw;
                 }
                 requestAnimationFrame(tick);
             });
-        }, { threshold: 0.25 });
-
+        }, {threshold:0.25});
         cObs.observe(el);
     });
+
 });
+})();
 </script>
 
 <script id="apna-smooth-scroll">
