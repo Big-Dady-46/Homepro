@@ -1573,7 +1573,8 @@ a, button, .btn, input, textarea, select, input[type="submit"],
 
 
 
-/* ===== UNIVERSAL DIRECTIONAL ENTRANCE ANIMATIONS (SAFE - NO CLIP-PATH HIDING) ===== */
+
+/* ===== UNIVERSAL DIRECTIONAL ENTRANCE ANIMATIONS (SAFE + HOVER-COMPATIBLE) ===== */
 .apna-reveal {
     opacity: 0;
     transform: translateY(34px);
@@ -1582,47 +1583,55 @@ a, button, .btn, input, textarea, select, input[type="submit"],
 }
 .apna-reveal.apna-section-up {
     opacity: 0;
-    transform: translateY(52px);
-    transition: opacity 0.82s cubic-bezier(0.22,1,0.36,1), transform 0.82s cubic-bezier(0.22,1,0.36,1) !important;
+    transform: translateY(50px);
+    transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1) !important;
 }
 .apna-reveal.apna-from-left {
-    transform: translateX(-44px) !important;
+    transform: translateX(-44px);
 }
 .apna-reveal.apna-from-right {
-    transform: translateX(44px) !important;
+    transform: translateX(44px);
 }
 .apna-reveal.apna-from-up {
-    transform: translateY(-34px) !important;
+    transform: translateY(-34px);
 }
 .apna-reveal.apna-img-blur-left {
     opacity: 0;
     filter: blur(14px);
-    transform: translateX(-48px) scale(0.96) !important;
-    transition: opacity 0.88s cubic-bezier(0.22,1,0.36,1), transform 0.88s cubic-bezier(0.22,1,0.36,1), filter 0.88s cubic-bezier(0.22,1,0.36,1) !important;
+    transform: translateX(-48px) scale(0.96);
+    transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1), transform 0.85s cubic-bezier(0.22,1,0.36,1), filter 0.85s cubic-bezier(0.22,1,0.36,1) !important;
 }
 .apna-reveal.apna-img-blur-right {
     opacity: 0;
     filter: blur(14px);
-    transform: translateX(48px) scale(0.96) !important;
-    transition: opacity 0.88s cubic-bezier(0.22,1,0.36,1), transform 0.88s cubic-bezier(0.22,1,0.36,1), filter 0.88s cubic-bezier(0.22,1,0.36,1) !important;
+    transform: translateX(48px) scale(0.96);
+    transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1), transform 0.85s cubic-bezier(0.22,1,0.36,1), filter 0.85s cubic-bezier(0.22,1,0.36,1) !important;
 }
 .apna-reveal.apna-visible {
-    opacity: 1 !important;
-    filter: blur(0px) !important;
-    transform: translate(0, 0) scale(1) !important;
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate(0, 0) scale(1);
 }
-/* Safety: headings must never stay clipped or invisible */
 .theme-title h1, .theme-title h2, .theme-title h3,
 .about-scroll-heading, .services-scroll-heading, .projects-scroll-heading, .blog-scroll-heading {
     clip-path: none !important;
     visibility: visible !important;
 }
-.apna-delay-1 { transition-delay: 0.08s !important; }
-.apna-delay-2 { transition-delay: 0.16s !important; }
-.apna-delay-3 { transition-delay: 0.24s !important; }
-.apna-delay-4 { transition-delay: 0.32s !important; }
-.apna-delay-5 { transition-delay: 0.40s !important; }
-.apna-delay-6 { transition-delay: 0.48s !important; }
+
+/* Global Smooth Hover Transitions on All Cards, Borders, Shadows & Text */
+.service-item.style-2, .service-item.style-2 *,
+.service-item.style-2 .service-image, .service-item.style-2 .service-image img,
+.proj-clean-card, .proj-clean-card *,
+.portfolio-item, .portfolio-item *,
+.post-item, .post-item *,
+.team-member, .team-member *,
+.kf-feat-item, .kf-feat-item *,
+.step-card, .step-card *,
+.why-clean-list li, .why-clean-list li *,
+.fx-stat-card, .fx-stat-card *,
+.review-card, .review-card * {
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
 
 /* Connecting Dots Constellation Canvas */
 .apna-dots-canvas {
@@ -1637,314 +1646,190 @@ a, button, .btn, input, textarea, select, input[type="submit"],
 <style id="orig-footer-css">
 .elementor-17089 .elementor-element.elementor-element-dc02960{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--gap:50px 50px;--row-gap:50px;--column-gap:50px;--overflow:hidden;--overlay-opacity:0.02;--border-radius:30px 30px 0px 0px;--padding-top:100px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--z-index:9;}.elementor-17089 .elementor-element.elementor-element-dc02960::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-background-video-container::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .e-con-inner > .elementor-background-video-container::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-background-slideshow::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .e-con-inner > .elementor-background-slideshow::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-motion-effects-container > .elementor-motion-effects-layer::before{background-image:url("assets/images/media-4.png");--background-overlay:'';background-position:center center;background-repeat:no-repeat;background-size:cover;}.elementor-17089 .elementor-element.elementor-element-39c6e09{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--gap:50px 50px;--row-gap:50px;--column-gap:50px;--border-radius:30px 30px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-ab9e329{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-78c54be{--display:flex;--border-radius:12px 12px 12px 12px;--padding-top:30px;--padding-bottom:30px;--padding-left:30px;--padding-right:30px;}.elementor-17089 .elementor-element.elementor-element-7c7b549 .ht-site-logo img{max-width:220px;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}.elementor-17089 .elementor-element.elementor-element-8794f2f{column-gap:0px;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item .working-day{font-size:14px;font-weight:500;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item .working-time{font-size:14px;font-weight:600;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item{border-style:solid;border-width:0px 0px 1px 0px;border-color:#DCDCDC;padding:10px 0px 10px 0px;}.elementor-17089 .elementor-element.elementor-element-22ba987{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-01220d8{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--padding-top:0px;--padding-bottom:40px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-e021640{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-db51720 .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-1877673 .main-nav > ul > li > a, .elementor-17089 .elementor-element.elementor-element-1877673 .footer-menu > li > a{color:#FFFFFF;}.elementor-17089 .elementor-element.elementor-element-421e37f{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-4e0c60b .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-7ad9ab1 .main-nav > ul > li > a, .elementor-17089 .elementor-element.elementor-element-7ad9ab1 .footer-menu > li > a{color:#FFFFFF;}.elementor-17089 .elementor-element.elementor-element-7d2a5b9{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-e5f42e4 .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-ab6e5f9{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--gap:30px 30px;--row-gap:30px;--column-gap:30px;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-text{line-height:20px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-0cdb95c{--display:flex;}.elementor-17089 .elementor-element.elementor-element-b7b293d span{color:#FFFFFF;font-size:100px;font-weight:500;text-transform:uppercase;line-height:100px;}.elementor-17089 .elementor-element.elementor-element-b7b293d i{color:#FFFFFF;font-size:50px;}.elementor-17089 .elementor-element.elementor-element-d8ad5fa{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-a12878f{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:center;--align-items:center;--border-radius:30px 30px 0px 0px;--padding-top:20px;--padding-bottom:20px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-a12878f.e-con{--align-self:center;}.elementor-widget-divider{--divider-color:var( --e-global-color-secondary );}.elementor-widget-divider .elementor-divider__text{color:var( --e-global-color-secondary );font-family:var( --e-global-typography-secondary-font-family ), Sans-serif;font-weight:var( --e-global-typography-secondary-font-weight );}.elementor-widget-divider.elementor-view-stacked .elementor-icon{background-color:var( --e-global-color-secondary );}.elementor-widget-divider.elementor-view-framed .elementor-icon, .elementor-widget-divider.elementor-view-default .elementor-icon{color:var( --e-global-color-secondary );border-color:var( --e-global-color-secondary );}.elementor-widget-divider.elementor-view-framed .elementor-icon, .elementor-widget-divider.elementor-view-default .elementor-icon svg{fill:var( --e-global-color-secondary );}.elementor-17089 .elementor-element.elementor-element-ae79260{--divider-border-style:solid;--divider-color:#00000000;--divider-border-width:30px;width:var( --container-widget-width, 30px );max-width:30px;--container-widget-width:30px;--container-widget-flex-grow:0;bottom:0%;z-index:9;}.elementor-17089 .elementor-element.elementor-element-ae79260 > .elementor-widget-container{background-color:transparent;background-image:radial-gradient(at top left, #FFFFFF00 70%, #FFFFFF 72%);}body:not(.rtl) .elementor-17089 .elementor-element.elementor-element-ae79260{left:-30px;}body.rtl .elementor-17089 .elementor-element.elementor-element-ae79260{right:-30px;}.elementor-17089 .elementor-element.elementor-element-ae79260 .elementor-divider-separator{width:100%;}.elementor-17089 .elementor-element.elementor-element-01970d5{--divider-border-style:solid;--divider-color:#00000000;--divider-border-width:30px;width:var( --container-widget-width, 30px );max-width:30px;--container-widget-width:30px;--container-widget-flex-grow:0;bottom:0px;z-index:9;}.elementor-17089 .elementor-element.elementor-element-01970d5 > .elementor-widget-container{background-color:transparent;background-image:radial-gradient(at top right, #FFFFFF00 70%, #FFFFFF 72%);}body:not(.rtl) .elementor-17089 .elementor-element.elementor-element-01970d5{right:-30px;}body.rtl .elementor-17089 .elementor-element.elementor-element-01970d5{left:-30px;}.elementor-17089 .elementor-element.elementor-element-01970d5 .elementor-divider-separator{width:100%;}.elementor-17089 .elementor-element.elementor-element-129ed27{width:initial;max-width:initial;text-align:center;font-family:"Roboto", Sans-serif;font-weight:500;color:#0F1E4C;}.elementor-17089 .elementor-element.elementor-element-129ed27 p{margin-block-end:0px;}@media(min-width:768px){.elementor-17089 .elementor-element.elementor-element-ab9e329{--width:30%;}.elementor-17089 .elementor-element.elementor-element-22ba987{--width:70%;}.elementor-17089 .elementor-element.elementor-element-e021640{--width:25%;}.elementor-17089 .elementor-element.elementor-element-421e37f{--width:25%;}.elementor-17089 .elementor-element.elementor-element-7d2a5b9{--width:50%;}.elementor-17089 .elementor-element.elementor-element-a12878f{--width:50%;}}@media(max-width:1024px) and (min-width:768px){.elementor-17089 .elementor-element.elementor-element-ab9e329{--width:100%;}.elementor-17089 .elementor-element.elementor-element-22ba987{--width:100%;}.elementor-17089 .elementor-element.elementor-element-a12878f{--width:60%;}}@media(max-width:1366px){.elementor-17089 .elementor-element.elementor-element-39c6e09{--gap:30px 30px;--row-gap:30px;--column-gap:30px;}.elementor-17089 .elementor-element.elementor-element-ab6e5f9{--gap:20px 20px;--row-gap:20px;--column-gap:20px;}}@media(max-width:1024px){.elementor-17089 .elementor-element.elementor-element-dc02960{--padding-top:100px;--padding-bottom:0px;--padding-left:20px;--padding-right:20px;}.elementor-17089 .elementor-element.elementor-element-39c6e09{--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-7c7b549 .ht-site-logo img{max-width:200px;}}@media(max-width:767px){.elementor-17089 .elementor-element.elementor-element-b7b293d span{font-size:70px;line-height:70px;}.elementor-17089 .elementor-element.elementor-element-b7b293d i{font-size:40px;}}
 </style>
-
-<style id="service-detail-styles">
-.sd-hero-banner {
-    position: relative;
-    width: 100%;
-    min-height: 360px;
-    padding: 150px 24px 85px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 0 0 30px 30px;
+<style id="about-who-extracted-css">
+/* Section 1: About Who Are We + Scroll Color-Reveal Heading */
+.about-hero-banner, .about-who-section, .about-who-section * {
+    font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif) !important;
 }
-.sd-hero-bg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center center;
-    animation: apnaBannerBgZoom 7s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
-    z-index: 0;
+.about-who-sub {
+    padding-top: 10px !important;
+    margin-bottom: 0 !important;
+    flex-shrink: 0;
 }
-.sd-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(10, 22, 34, 0.78) 0%, rgba(20, 87, 129, 0.74) 100%);
-    z-index: 1;
+.about-who-num {
+    color: #145781 !important;
 }
-.sd-hero-inner {
-    position: relative;
-    z-index: 2;
+.about-scroll-heading .scroll-word.active {
+    color: #145781 !important;
+}
+.about-scroll-heading .scroll-word.scroll-word-light {
+    color: #CBD5E1 !important;
+}
+.about-scroll-heading .scroll-word.scroll-word-light.active {
+    color: #145781 !important;
+}
+.about-who-section {
+    background: #FFFFFF;
+    padding-top: 70px !important;
+    padding-bottom: 35px !important;
+}
+.about-who-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+.about-who-heading-wrap {
+    max-width: 820px;
+    margin: 0 auto 60px auto;
     text-align: center;
+}
+.about-scroll-heading {
+    font-size: clamp(28px, 3.6vw, 46px) !important;
+    line-height: 1.25 !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.5px;
+    margin: 0 !important;
+}
+.about-scroll-heading .scroll-word {
+    color: #CBD5E1;
+    transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-scroll-heading .scroll-word.active {
+    color: #0B1120;
+}
+.about-who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+.about-who-left {
+    padding-right: 40px;
+    border-right: 1px solid #E2E8F0;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 24px;
 }
-.sd-breadcrumb {
-    display: inline-flex;
+.about-who-top-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+.about-who-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #145781;
+    padding-top: 14px;
+    white-space: nowrap;
+}
+.about-who-stat {
+    display: flex;
     align-items: center;
     gap: 10px;
-    padding: 7px 18px;
-    border-radius: 50px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    font-size: 14px;
-    font-weight: 500;
-    color: #FFFFFF;
 }
-.sd-breadcrumb a {
-    color: #F7C355 !important;
-    text-decoration: none !important;
+.about-who-num {
+    font-size: clamp(96px, 11vw, 152px);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -4px;
+    color: #0B1120;
 }
-.sd-breadcrumb a:hover {
-    color: #FFFFFF !important;
+.about-who-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #145781;
 }
-.sd-hero-title {
-    margin: 0 !important;
-    font-size: clamp(36px, 5vw, 58px) !important;
-    line-height: 1.12 !important;
-    font-weight: 500 !important;
-    color: #FFFFFF !important;
-    letter-spacing: -0.5px;
+.about-who-avatars-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
-.sd-section {
-    padding: 70px 0;
-    background: #FFFFFF;
-}
-.sd-section.sd-tint {
-    background: #F1F7F3;
-}
-.sd-container {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 24px;
-}
-.sd-overview-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.08fr;
-    gap: 54px;
+.about-who-avatars {
+    display: flex;
     align-items: center;
 }
-.sd-overview-img {
-    position: relative;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 20px 45px rgba(20, 87, 129, 0.14);
+.about-who-avatars img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #FFFFFF;
+    margin-left: -10px;
+    box-shadow: 0 4px 12px rgba(15, 30, 76, 0.12);
 }
-.sd-overview-img img {
+.about-who-avatars img:first-child {
+    margin-left: 0;
+}
+.about-who-avatars-text {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    line-height: 1.45;
+    color: #0B1120;
+    text-transform: uppercase;
+}
+.about-who-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+.about-who-desc {
+    margin: 0 !important;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #475569;
+}
+.about-who-link {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0B1120 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+}
+.about-who-link:hover {
+    color: #145781 !important;
+}
+.about-who-photo-wrap {
     width: 100%;
-    height: 460px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-top: 6px;
+    box-shadow: 0 18px 40px rgba(20, 87, 129, 0.12);
+}
+.about-who-photo {
+    width: 100%;
+    height: 250px;
     object-fit: cover;
     display: block;
 }
-.sd-exp-badge {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    background: #FFFFFF;
-    padding: 14px 22px;
-    border-radius: 16px;
-    box-shadow: 0 12px 30px rgba(11, 29, 44, 0.18);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    z-index: 3;
-}
-.sd-exp-badge strong {
-    font-size: 28px;
-    font-weight: 700;
-    color: #145781;
-    line-height: 1;
-}
-.sd-exp-badge span {
-    font-size: 13px;
-    font-weight: 600;
-    color: #475569;
-    line-height: 1.3;
-}
-.sd-desc {
-    font-size: 16px;
-    line-height: 1.7;
-    color: #475569;
-    margin: 14px 0 24px 0;
-}
-.sd-check-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 30px 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 18px;
-}
-.sd-check-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 14.5px;
-    font-weight: 500;
-    color: #0F1E4C;
-    line-height: 1.45;
-}
-.sd-check-dot {
-    width: 22px;
-    height: 22px;
-    min-width: 22px;
-    border-radius: 50%;
-    background: #F7C355;
-    color: #145781;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 800;
-    margin-top: 2px;
-}
-.sd-includes-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 40px;
-}
-.sd-include-card {
-    background: #FFFFFF;
-    border: 1px solid #E2EBE5;
-    border-radius: 20px;
-    padding: 28px 24px;
-    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-.sd-include-card:hover {
-    transform: translateY(-6px);
-    border-color: #F7C355;
-    box-shadow: 0 18px 38px rgba(20, 87, 129, 0.1);
-}
-.sd-include-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
-    background: #F7C355;
-    color: #145781;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    margin-bottom: 18px;
-}
-.sd-include-card h4 {
-    font-size: 19px;
-    font-weight: 600;
-    color: #145781;
-    margin: 0 0 10px 0;
-}
-.sd-include-card p {
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: #475569;
-    margin: 0;
-}
-.sd-steps-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    margin-top: 40px;
-}
-.sd-steps-grid .step-card {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 20px;
-    padding: 28px 22px;
-    text-align: center;
-}
-.sd-steps-grid .step-card:hover {
-    transform: translateY(-6px);
-    border-color: #F7C355;
-    box-shadow: 0 16px 34px rgba(20, 87, 129, 0.08);
-}
-.sd-step-num {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #145781;
-    color: #F7C355;
-    font-size: 16px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 16px;
-}
-.sd-steps-grid h4 {
-    font-size: 18px;
-    font-weight: 600;
-    color: #145781;
-    margin: 0 0 8px 0;
-}
-.sd-steps-grid p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: #475569;
-    margin: 0;
-}
-.sd-other-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-    margin-top: 32px;
-}
-.sd-other-card {
-    background: #FFFFFF;
-    border: 1px solid #E2EBE5;
-    border-radius: 16px;
-    padding: 20px 16px;
-    text-align: center;
-    text-decoration: none !important;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-.sd-other-card:hover {
-    transform: translateY(-5px);
-    border-color: #F7C355;
-    background: #145781;
-}
-.sd-other-card i {
-    font-size: 26px;
-    color: #145781;
-}
-.sd-other-card span {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: #0F1E4C;
-}
-.sd-other-card:hover i, .sd-other-card:hover span {
-    color: #FFFFFF !important;
-}
-.sd-cta-box {
-    margin-top: 48px;
-    background: linear-gradient(135deg, #145781 0%, #0D3D5C 100%);
-    border-radius: 24px;
-    padding: 44px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-}
-.sd-cta-box h3 {
-    color: #FFFFFF !important;
-    font-size: clamp(24px, 3vw, 34px) !important;
-    margin: 0 0 8px 0 !important;
-}
-.sd-cta-box p {
-    color: rgba(255,255,255,0.82) !important;
-    margin: 0 !important;
-    font-size: 15.5px;
+.about-who-photo-wrap:hover .about-who-photo {
+    transform: scale(1.04);
 }
 @media (max-width: 991px) {
-    .sd-overview-grid { grid-template-columns: 1fr; }
-    .sd-includes-grid { grid-template-columns: repeat(2, 1fr); }
-    .sd-steps-grid { grid-template-columns: repeat(2, 1fr); }
-    .sd-other-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-who-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .about-who-left {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid #E2E8F0;
+        padding-bottom: 30px;
+    }
 }
-@media (max-width: 600px) {
-    .sd-check-list, .sd-includes-grid, .sd-steps-grid, .sd-other-grid { grid-template-columns: 1fr; }
-    .sd-cta-box { padding: 32px 24px; }
-}
+
+
 </style>
 
 </head>
@@ -2067,525 +1952,236 @@ a, button, .btn, input, textarea, select, input[type="submit"],
     
     <div class="entry-content">
         		<div data-elementor-type="wp-page" data-elementor-id="5976" class="elementor elementor-5976">
-				
-        <section class="sd-hero-banner">
-            <div class="sd-hero-bg" style="background-image: url('assets/images/media-34.jpg');"></div>
-            <div class="sd-hero-overlay"></div>
-            <div class="sd-hero-inner">
-                <nav class="sd-breadcrumb" aria-label="Breadcrumb">
-                    <a href="/">Home</a>
-                    <span>/</span>
-                    <a href="/services">Services</a>
-                    <span>/</span>
-                    <span>Property Care</span>
-                </nav>
-                <h1 class="sd-hero-title">Property Care</h1>
-            </div>
-        </section>
-
-        <section class="sd-section">
-            <div class="sd-container">
-                <div class="sd-overview-grid">
-                    <div class="sd-overview-left">
-                        <div class="sd-overview-img">
-                            <img src="assets/images/media-34.jpg" alt="Property Care">
-                            <div class="sd-exp-badge">
-                                <strong class="kf-stat-num">25+</strong>
-                                <span>Years of<br>Handyman Experience</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="sd-overview-right">
-                        <div class="theme-title style-1">
-                            <div class="ht-subtitle"><h6>Service Overview</h6></div>
-                            <h2>Complete <span class="title-sub">Property Care</span></h2>
-                        </div>
-                        <p class="sd-desc">Ideal for busy homeowners, landlords, and small commercial spaces, our Property Care service gives you a single reliable partner for turnovers, punch-lists, exterior upkeep, and ongoing repairs with priority response.</p>
-                        <ul class="sd-check-list">
-                            <li><span class="sd-check-dot">&#10003;</span><span>Tenant turnover punch-lists & move-in readiness</span></li>
-<li><span class="sd-check-dot">&#10003;</span><span>Interior & exterior common-area maintenance</span></li>
-<li><span class="sd-check-dot">&#10003;</span><span>Pressure washing driveways, walkways & siding</span></li>
-<li><span class="sd-check-dot">&#10003;</span><span>Lock rekeying, smart locks & security hardware</span></li>
-<li><span class="sd-check-dot">&#10003;</span><span>Scheduled monthly inspection reports with photos</span></li>
-<li><span class="sd-check-dot">&#10003;</span><span>Priority emergency dispatch & dedicated support</span></li>
-                        </ul>
-                        <a href="/contact" class="faltu-btn primary-btn">
-                            <span class="btn-text">Book Property Care</span>
-                            <span class="btn-arrow"><i class="flaticon flaticon-right-arrow-1"></i></span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="sd-section sd-tint">
-            <div class="sd-container">
-                <div class="theme-title style-1 text-center">
-                    <div class="ht-subtitle"><h6>What&rsquo;s Included</h6></div>
-                    <h2>Everything Covered Under <span class="title-sub">Property Care</span></h2>
-                </div>
-                <div class="sd-includes-grid">
-                    <div class="sd-include-card">
-                <div class="sd-include-icon"><i class="flaticon flaticon-property-management"></i></div>
-                <h4>Turnover Punch-Lists</h4>
-                <p>Fast repairs, paint touch-ups, and deep-fix prep between tenants.</p>
-            </div>
-<div class="sd-include-card">
-                <div class="sd-include-icon"><i class="flaticon flaticon-property-management"></i></div>
-                <h4>Exterior Pressure Wash</h4>
-                <p>Safe cleaning for patios, walkways, fences, and siding.</p>
-            </div>
-<div class="sd-include-card">
-                <div class="sd-include-icon"><i class="flaticon flaticon-property-management"></i></div>
-                <h4>Hardware & Security</h4>
-                <p>Smart keypad locks, deadbolts, door closers, and gate latches.</p>
-            </div>
-<div class="sd-include-card">
-                <div class="sd-include-icon"><i class="flaticon flaticon-property-management"></i></div>
-                <h4>Lighting & Safety</h4>
-                <p>LED retrofits, motion floodlights, and handrail compliance fixes.</p>
-            </div>
-<div class="sd-include-card">
-                <div class="sd-include-icon"><i class="flaticon flaticon-property-management"></i></div>
-                <h4>Multi-Unit Support</h4>
-                <p>Consistent upkeep for duplexes, condos, offices, and storefronts.</p>
-            </div>
-<div class="sd-include-card">
-                <div class="sd-include-icon"><i class="flaticon flaticon-property-management"></i></div>
-                <h4>Dedicated Care Plans</h4>
-                <p>Predictable monthly visits tailored to your property size.</p>
-            </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="sd-section">
-            <div class="sd-container">
-                <div class="theme-title style-1 text-center">
-                    <div class="ht-subtitle"><h6>How It Works</h6></div>
-                    <h2>4 Simple Steps To <span class="title-sub">Get It Done</span></h2>
-                </div>
-                <div class="sd-steps-grid">
-                    <div class="step-card">
-                        <div class="sd-step-num">01</div>
-                        <h4>Request a Quote</h4>
-                        <p>Tell us what needs fixing or installing and pick a convenient time.</p>
-                    </div>
-                    <div class="step-card">
-                        <div class="sd-step-num">02</div>
-                        <h4>Upfront Estimate</h4>
-                        <p>Clear, honest pricing with zero hidden fees before work begins.</p>
-                    </div>
-                    <div class="step-card">
-                        <div class="sd-step-num">03</div>
-                        <h4>Expert Execution</h4>
-                        <p>Our licensed technician arrives on time and completes the job cleanly.</p>
-                    </div>
-                    <div class="step-card">
-                        <div class="sd-step-num">04</div>
-                        <h4>Quality Guarantee</h4>
-                        <p>Final walkthrough with you to make sure every detail is 100% right.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="sd-section sd-tint">
-            <div class="sd-container">
-                <div class="theme-title style-1 text-center">
-                    <div class="ht-subtitle"><h6>Explore More</h6></div>
-                    <h2>Other Homepro <span class="title-sub">Services</span></h2>
-                </div>
-                <div class="sd-other-grid">
-                    
-            <a href="/service-general-repairs" class="sd-other-card">
-                <i class="flaticon flaticon-home-repair"></i>
-                <span>General Home Repairs</span>
-            </a>
-            <a href="/service-home-maintenance" class="sd-other-card">
-                <i class="flaticon flaticon-building"></i>
-                <span>Home Maintenance</span>
-            </a>
-            <a href="/service-furniture-assembly" class="sd-other-card">
-                <i class="flaticon flaticon-bed"></i>
-                <span>Furniture Assembly</span>
-            </a>
-            <a href="/service-appliance-installation" class="sd-other-card">
-                <i class="flaticon flaticon-washing-machine"></i>
-                <span>Appliance Installation</span>
-            </a>
-            <a href="/service-repair-restoration" class="sd-other-card">
-                <i class="flaticon flaticon-development"></i>
-                <span>Repair & Restoration</span>
-            </a>
-                </div>
-                <div class="sd-cta-box">
-                    <div>
-                        <h3>Ready to book your <span class="title-sub">Property Care</span>?</h3>
-                        <p>Fast scheduling, licensed technicians, and a 100% satisfaction guarantee.</p>
-                    </div>
-                    <a href="/contact" class="faltu-btn primary-btn" style="background:#F7C355 !important; color:#145781 !important;">
-                        <span class="btn-text">Get a Free Quote</span>
-                        <span class="btn-arrow"><i class="flaticon flaticon-right-arrow-1"></i></span>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </div></div></div>
-    <div class='footer-width-fixer'><style>.elementor-17094 .elementor-element.elementor-element-78bacaa{--display:flex;--min-height:100vh;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--flex-wrap:nowrap;--padding-top:50px;--padding-bottom:50px;--padding-left:50px;--padding-right:50px;}.elementor-17094 .elementor-element.elementor-element-2b35f38 .ht-nav-toggle i{color:#FFFFFF;}.elementor-17094 .elementor-element.elementor-element-54473d4 .ht-site-logo img{max-width:200px;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}.elementor-17094 .elementor-element.elementor-element-94a8f33 p{margin-block-end:0px;}.elementor-17094 .elementor-element.elementor-element-94a8f33{color:#FFFFFF;}.elementor-17094 .elementor-element.elementor-element-a472194 .ht-heading{margin:0px 0px 0px 0px;}.elementor-17094 .elementor-element.elementor-element-268851e > .elementor-widget-container{margin:0px 0px 20px 0px;}.elementor-17094 .elementor-element.elementor-element-268851e .contact-info li{align-items:flex-start;gap:10px;}.elementor-17094 .elementor-element.elementor-element-268851e .contact-info li i{font-size:20px;}.elementor-17094 .elementor-element.elementor-element-268851e .contact-info li svg{width:20px;height:20px;}.elementor-17094 .elementor-element.elementor-element-268851e .contact-info li .contact-icon{width:40px;height:40px;border-radius:100px 100px 100px 100px;}.elementor-17094 .elementor-element.elementor-element-268851e .contact-info li .contact-text{line-height:20px;}.elementor-17094 .elementor-element.elementor-element-268851e .contact-info li .contact-title{color:#D5D5D5 !important;}.elementor-17094 .elementor-element.elementor-element-268851e .contact-info li a, .elementor-17094 .elementor-element.elementor-element-268851e .contact-info li .contact-text{color:#FFFFFF !important;}@media(max-width:767px){.elementor-17094 .elementor-element.elementor-element-78bacaa{--padding-top:30px;--padding-bottom:30px;--padding-left:30px;--padding-right:30px;}}@media(min-width:768px){.elementor-17094 .elementor-element.elementor-element-78bacaa{--width:380px;}}</style>		<div data-elementor-type="wp-post" data-elementor-id="17094" class="elementor elementor-17094">
-				<div class="elementor-element elementor-element-78bacaa e-con-full dark-bg ht-main-nav-content gsap-sec-animation-none e-flex e-con e-parent" data-id="78bacaa" data-element_type="container" data-e-type="container" id="ht-main-nav">
-				<div class="elementor-element elementor-element-2b35f38 elementor-widget elementor-widget-header-sidenav-toggle" data-id="2b35f38" data-element_type="widget" data-e-type="widget" data-widget_type="header-sidenav-toggle.default">
-				<div class="elementor-widget-container">
-					
-    <a href="#" class="ht-nav-toggle">
-                    <i aria-hidden="true" class="bi bi-x-lg"></i>        
-            </a>
-
-    				</div>
-				</div>
-				<div class="elementor-element elementor-element-54473d4 elementor-widget elementor-widget-ht-site-logo" data-id="54473d4" data-element_type="widget" data-e-type="widget" data-widget_type="ht-site-logo.default">
-				<div class="elementor-widget-container">
-					    
-    <div class="ht-site-logo">
-        <a href="/">
-           <img class="img-fluid" src="logo.svg" alt="Image">
-      </a>
-      </div>
-
-				</div>
-				</div>
-				<div class="elementor-element elementor-element-94a8f33 elementor-widget elementor-widget-text-editor" data-id="94a8f33" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-									<p>Reliable handyman services for repairs, maintenance, and home improvements—all in one place.</p>								</div>
-				</div>
-				<div class="elementor-element elementor-element-a472194 elementor-widget elementor-widget-faltu-heading" data-id="a472194" data-element_type="widget" data-e-type="widget" data-widget_type="faltu-heading.default">
-				<div class="elementor-widget-container">
-					    <div class="">
-        <h4 class="ht-heading  text-white">
-            Contact Info:        </h4>
-    </div>
-    				</div>
-				</div>
-				<div class="elementor-element elementor-element-268851e elementor-widget elementor-widget-contact-list" data-id="268851e" data-element_type="widget" data-e-type="widget" data-widget_type="contact-list.default">
-				<div class="elementor-widget-container">
-					
-        <div class="contact-media text-left">
-    <ul class="list-unstyled mb-0 contact-info">
-                    <li class="d-flex">
-                                    <div  class="contact-icon">
-                        <i aria-hidden="true" class="flaticon flaticon-home-address"></i>                    </div>
-                
-                <div class="contact-details">
-                                            <span class="contact-title d-block">Service Area:</span>
-                    
-                                            <p class="contact-text mb-0">5th Street, 21st Floor, New York, USA</p>
-                                    </div>
-            </li>
-                    <li class="d-flex">
-                                    <div  class="contact-icon">
-                        <i aria-hidden="true" class="flaticon flaticon-email-3"></i>                    </div>
-                
-                <div class="contact-details">
-                                            <span class="contact-title d-block">Email Us:</span>
-                    
-                                            <a class="contact-text" href="mailto:info@homepro.com">info@homepro.com</a>
-                                    </div>
-            </li>
-                    <li class="d-flex">
-                                    <div  class="contact-icon">
-                        <i aria-hidden="true" class="flaticon flaticon-phone-call"></i>                    </div>
-                
-                <div class="contact-details">
-                                            <span class="contact-title d-block">Call Us:</span>
-                    
-                                            <a class="contact-text" href="tel:+15552345678">+1 (555) 234-5678</a>
-                                    </div>
-            </li>
-            </ul>
-</div>
-
-
-        				</div>
-				</div>
-				<div class="elementor-element elementor-element-4973796 elementor-widget elementor-widget-ht-social" data-id="4973796" data-element_type="widget" data-e-type="widget" data-widget_type="ht-social.default">
-				<div class="elementor-widget-container">
-					        <div class="social-icons left">
-            <ul class="list-inline mb-0">
-                                                            <li class="list-inline-item">
-                            <a href="#" target="_blank" rel="noopener noreferrer">
-                                <i aria-hidden="true" class="flaticon flaticon-facebook-app-symbol"></i>                            </a>
-                        </li>
-                                            <li class="list-inline-item">
-                            <a href="#" target="_blank" rel="noopener noreferrer">
-                                <i aria-hidden="true" class="flaticon flaticon-twitter"></i>                            </a>
-                        </li>
-                                            <li class="list-inline-item">
-                            <a href="#" target="_blank" rel="noopener noreferrer">
-                                <i aria-hidden="true" class="flaticon flaticon-linkedin"></i>                            </a>
-                        </li>
-                                            <li class="list-inline-item">
-                            <a href="#" target="_blank" rel="noopener noreferrer">
-                                <i aria-hidden="true" class="flaticon flaticon-whatsapp"></i>                            </a>
-                        </li>
-                                                </ul>
-        </div>
-        				</div>
-				</div>
-				</div>
-				</div>
-		</div>		
-<footer itemtype="https://schema.org/WPFooter" itemscope="itemscope" id="colophon" role="contentinfo">
-			<div class='footer-width-fixer'><style>.elementor-17089 .elementor-element.elementor-element-dc02960{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--gap:50px 50px;--row-gap:50px;--column-gap:50px;--overflow:hidden;--overlay-opacity:0.02;--border-radius:30px 30px 0px 0px;--padding-top:100px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--z-index:9;}.elementor-17089 .elementor-element.elementor-element-dc02960::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-background-video-container::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .e-con-inner > .elementor-background-video-container::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-background-slideshow::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .e-con-inner > .elementor-background-slideshow::before, .elementor-17089 .elementor-element.elementor-element-dc02960 > .elementor-motion-effects-container > .elementor-motion-effects-layer::before{background-image:url("assets/images/media-4.png");--background-overlay:'';background-position:center center;background-repeat:no-repeat;background-size:cover;}.elementor-17089 .elementor-element.elementor-element-39c6e09{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--gap:50px 50px;--row-gap:50px;--column-gap:50px;--border-radius:30px 30px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-ab9e329{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-78c54be{--display:flex;--border-radius:12px 12px 12px 12px;--padding-top:30px;--padding-bottom:30px;--padding-left:30px;--padding-right:30px;}.elementor-17089 .elementor-element.elementor-element-7c7b549 .ht-site-logo img{max-width:220px;}.elementor-widget-text-editor{font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );color:var( --e-global-color-text );}.elementor-widget-text-editor.elementor-drop-cap-view-stacked .elementor-drop-cap{background-color:var( --e-global-color-primary );}.elementor-widget-text-editor.elementor-drop-cap-view-framed .elementor-drop-cap, .elementor-widget-text-editor.elementor-drop-cap-view-default .elementor-drop-cap{color:var( --e-global-color-primary );border-color:var( --e-global-color-primary );}.elementor-17089 .elementor-element.elementor-element-8794f2f{column-gap:0px;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item .working-day{font-size:14px;font-weight:500;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item .working-time{font-size:14px;font-weight:600;}.elementor-17089 .elementor-element.elementor-element-5eec613 .working-hours-item{border-style:solid;border-width:0px 0px 1px 0px;border-color:#DCDCDC;padding:10px 0px 10px 0px;}.elementor-17089 .elementor-element.elementor-element-22ba987{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-01220d8{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--padding-top:0px;--padding-bottom:40px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-e021640{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-db51720 .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-1877673 .main-nav > ul > li > a, .elementor-17089 .elementor-element.elementor-element-1877673 .footer-menu > li > a{color:#FFFFFF;}.elementor-17089 .elementor-element.elementor-element-421e37f{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-4e0c60b .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-7ad9ab1 .main-nav > ul > li > a, .elementor-17089 .elementor-element.elementor-element-7ad9ab1 .footer-menu > li > a{color:#FFFFFF;}.elementor-17089 .elementor-element.elementor-element-7d2a5b9{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-e5f42e4 .ht-heading{margin:0px 0px 0px 0px;}.elementor-17089 .elementor-element.elementor-element-ab6e5f9{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--gap:30px 30px;--row-gap:30px;--column-gap:30px;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-text{line-height:20px;}.elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-3f6ee65 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-d578248 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li{align-items:center;gap:10px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li i{font-size:24px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li svg{width:24px;height:24px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-icon{width:50px;height:50px;border-radius:100px 100px 100px 100px;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-title{font-size:14px;color:#C2BCBC !important;}.elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li a, .elementor-17089 .elementor-element.elementor-element-3f19255 .contact-info li .contact-text{color:#FFFFFF !important;}.elementor-17089 .elementor-element.elementor-element-0cdb95c{--display:flex;}.elementor-17089 .elementor-element.elementor-element-b7b293d span{color:#FFFFFF;font-size:100px;font-weight:500;text-transform:uppercase;line-height:100px;}.elementor-17089 .elementor-element.elementor-element-b7b293d i{color:#FFFFFF;font-size:50px;}.elementor-17089 .elementor-element.elementor-element-d8ad5fa{--display:flex;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-a12878f{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:center;--align-items:center;--border-radius:30px 30px 0px 0px;--padding-top:20px;--padding-bottom:20px;--padding-left:0px;--padding-right:0px;}.elementor-17089 .elementor-element.elementor-element-a12878f.e-con{--align-self:center;}.elementor-widget-divider{--divider-color:var( --e-global-color-secondary );}.elementor-widget-divider .elementor-divider__text{color:var( --e-global-color-secondary );font-family:var( --e-global-typography-secondary-font-family ), Sans-serif;font-weight:var( --e-global-typography-secondary-font-weight );}.elementor-widget-divider.elementor-view-stacked .elementor-icon{background-color:var( --e-global-color-secondary );}.elementor-widget-divider.elementor-view-framed .elementor-icon, .elementor-widget-divider.elementor-view-default .elementor-icon{color:var( --e-global-color-secondary );border-color:var( --e-global-color-secondary );}.elementor-widget-divider.elementor-view-framed .elementor-icon, .elementor-widget-divider.elementor-view-default .elementor-icon svg{fill:var( --e-global-color-secondary );}.elementor-17089 .elementor-element.elementor-element-ae79260{--divider-border-style:solid;--divider-color:#00000000;--divider-border-width:30px;width:var( --container-widget-width, 30px );max-width:30px;--container-widget-width:30px;--container-widget-flex-grow:0;bottom:0%;z-index:9;}.elementor-17089 .elementor-element.elementor-element-ae79260 > .elementor-widget-container{background-color:transparent;background-image:radial-gradient(at top left, #FFFFFF00 70%, #FFFFFF 72%);}body:not(.rtl) .elementor-17089 .elementor-element.elementor-element-ae79260{left:-30px;}body.rtl .elementor-17089 .elementor-element.elementor-element-ae79260{right:-30px;}.elementor-17089 .elementor-element.elementor-element-ae79260 .elementor-divider-separator{width:100%;}.elementor-17089 .elementor-element.elementor-element-01970d5{--divider-border-style:solid;--divider-color:#00000000;--divider-border-width:30px;width:var( --container-widget-width, 30px );max-width:30px;--container-widget-width:30px;--container-widget-flex-grow:0;bottom:0px;z-index:9;}.elementor-17089 .elementor-element.elementor-element-01970d5 > .elementor-widget-container{background-color:transparent;background-image:radial-gradient(at top right, #FFFFFF00 70%, #FFFFFF 72%);}body:not(.rtl) .elementor-17089 .elementor-element.elementor-element-01970d5{right:-30px;}body.rtl .elementor-17089 .elementor-element.elementor-element-01970d5{left:-30px;}.elementor-17089 .elementor-element.elementor-element-01970d5 .elementor-divider-separator{width:100%;}.elementor-17089 .elementor-element.elementor-element-129ed27{width:initial;max-width:initial;text-align:center;font-family:"Roboto", Sans-serif;font-weight:500;color:#0F1E4C;}.elementor-17089 .elementor-element.elementor-element-129ed27 p{margin-block-end:0px;}@media(min-width:768px){.elementor-17089 .elementor-element.elementor-element-ab9e329{--width:30%;}.elementor-17089 .elementor-element.elementor-element-22ba987{--width:70%;}.elementor-17089 .elementor-element.elementor-element-e021640{--width:25%;}.elementor-17089 .elementor-element.elementor-element-421e37f{--width:25%;}.elementor-17089 .elementor-element.elementor-element-7d2a5b9{--width:50%;}.elementor-17089 .elementor-element.elementor-element-a12878f{--width:50%;}}@media(max-width:1024px) and (min-width:768px){.elementor-17089 .elementor-element.elementor-element-ab9e329{--width:100%;}.elementor-17089 .elementor-element.elementor-element-22ba987{--width:100%;}.elementor-17089 .elementor-element.elementor-element-a12878f{--width:60%;}}@media(max-width:1366px){.elementor-17089 .elementor-element.elementor-element-39c6e09{--gap:30px 30px;--row-gap:30px;--column-gap:30px;}.elementor-17089 .elementor-element.elementor-element-ab6e5f9{--gap:20px 20px;--row-gap:20px;--column-gap:20px;}}@media(max-width:1024px){.elementor-17089 .elementor-element.elementor-element-dc02960{--padding-top:100px;--padding-bottom:0px;--padding-left:20px;--padding-right:20px;}.elementor-17089 .elementor-element.elementor-element-39c6e09{--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;}.elementor-17089 .elementor-element.elementor-element-7c7b549 .ht-site-logo img{max-width:200px;}}@media(max-width:767px){.elementor-17089 .elementor-element.elementor-element-b7b293d span{font-size:70px;line-height:70px;}.elementor-17089 .elementor-element.elementor-element-b7b293d i{font-size:40px;}}</style>		<div data-elementor-type="wp-post" data-elementor-id="17089" class="elementor elementor-17089">
-				<div class="elementor-element elementor-element-dc02960 e-con-full dark-bg gsap-sec-animation-none e-flex e-con e-parent" data-id="dc02960" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-		<div class="elementor-element elementor-element-39c6e09 e-flex e-con-boxed e-con e-child" data-id="39c6e09" data-element_type="container" data-e-type="container">
-					<div class="e-con-inner">
-		<div class="elementor-element elementor-element-ab9e329 e-con-full e-flex e-con e-child" data-id="ab9e329" data-element_type="container" data-e-type="container">
-		<div class="elementor-element elementor-element-78c54be e-con-full white-bg e-flex e-con e-child" data-id="78c54be" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-7c7b549 elementor-widget elementor-widget-ht-site-logo" data-id="7c7b549" data-element_type="widget" data-e-type="widget" data-widget_type="ht-site-logo.default">
-				<div class="elementor-widget-container">
-					    
-    <div class="ht-site-logo">
-        <a href="/">
-           <img class="img-fluid" src="logo-dark.svg" alt="Image">
-      </a>
-      </div>
-
-				</div>
-				</div>
-				<div class="elementor-element elementor-element-8794f2f p-mb-0 elementor-widget elementor-widget-text-editor" data-id="8794f2f" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-									<p>Quality workmanship for all your home repair and improvement needs.</p>								</div>
-				</div>
-				<div class="elementor-element elementor-element-5eec613 elementor-widget elementor-widget-working-hours" data-id="5eec613" data-element_type="widget" data-e-type="widget" data-widget_type="working-hours.default">
-				<div class="elementor-widget-container">
-					
-            <div class="working-hours-item">
-            <span class="working-day">Mon - Fri</span>
-            <span class="working-time">9:00 - 18:00</span>
-        </div>
-                    <div class="working-hours-item">
-            <span class="working-day">Sat - Sun</span>
-            <span class="working-time">8:00 - 16:00</span>
-        </div>
-                    <div class="working-hours-item">
-            <span class="working-day">Emergency</span>
-            <span class="working-time">24/7 Hours</span>
-        </div>
-            
-    				</div>
-				</div>
-				</div>
-				</div>
-		<div class="elementor-element elementor-element-22ba987 e-con-full e-flex e-con e-child" data-id="22ba987" data-element_type="container" data-e-type="container">
-		<div class="elementor-element elementor-element-01220d8 e-con-full e-flex e-con e-child" data-id="01220d8" data-element_type="container" data-e-type="container">
-		<div class="elementor-element elementor-element-e021640 e-con-full e-flex e-con e-child" data-id="e021640" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-db51720 elementor-widget elementor-widget-faltu-heading" data-id="db51720" data-element_type="widget" data-e-type="widget" data-widget_type="faltu-heading.default">
-				<div class="elementor-widget-container">
-					    <div class="">
-        <h5 class="ht-heading  text-white">
-            Quick Links        </h5>
-    </div>
-    				</div>
-				</div>
-				<div class="elementor-element elementor-element-1877673 elementor-widget elementor-widget-hte-menu" data-id="1877673" data-element_type="widget" data-e-type="widget" data-widget_type="hte-menu.default">
-				<div class="elementor-widget-container">
-					<div class="ht-mobile-menu-bg"></div><div class="footer-menu-wrapper"><ul id="menu-footer-menu" class="footer-menu"><li id="menu-item-2443" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2443"><a href="/about">About Us</a></li>
-<li id="menu-item-17243" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17243"><a href="/services">Our Services</a></li>
-<li id="menu-item-12900" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12900"><a href="/about">Team Member</a></li>
-<li id="menu-item-11723" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11723"><a href="/contact">Contact</a></li>
-</ul></div>				</div>
-				</div>
-				</div>
-		<div class="elementor-element elementor-element-421e37f e-con-full e-flex e-con e-child" data-id="421e37f" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-4e0c60b elementor-widget elementor-widget-faltu-heading" data-id="4e0c60b" data-element_type="widget" data-e-type="widget" data-widget_type="faltu-heading.default">
-				<div class="elementor-widget-container">
-					    <div class="">
-        <h5 class="ht-heading  text-white">
-            Services        </h5>
-    </div>
-    				</div>
-				</div>
-				<div class="elementor-element elementor-element-7ad9ab1 elementor-widget elementor-widget-hte-menu" data-id="7ad9ab1" data-element_type="widget" data-e-type="widget" data-widget_type="hte-menu.default">
-				<div class="elementor-widget-container">
-					<div class="ht-mobile-menu-bg"></div><div class="footer-menu-wrapper"><ul id="menu-footer-menu-2" class="footer-menu"><li id="menu-item-12903" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12903"><a href="/services">Cleaning</a></li>
-<li id="menu-item-12904" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12904"><a href="/services">Plumber</a></li>
-<li id="menu-item-12902" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12902"><a href="/services">Electrician</a></li>
-<li id="menu-item-17242" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17242"><a href="/services">Carpentry</a></li>
-</ul></div>				</div>
-				</div>
-				</div>
-		<div class="elementor-element elementor-element-7d2a5b9 e-con-full e-flex e-con e-child" data-id="7d2a5b9" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-e5f42e4 elementor-widget elementor-widget-faltu-heading" data-id="e5f42e4" data-element_type="widget" data-e-type="widget" data-widget_type="faltu-heading.default">
-				<div class="elementor-widget-container">
-					    <div class="">
-        <h5 class="ht-heading  text-white">
-            Newsletter        </h5>
-    </div>
-    				</div>
-				</div>
-				<div class="elementor-element elementor-element-a03dabf text-white p-mb-0 elementor-widget elementor-widget-text-editor" data-id="a03dabf" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-									<p>Join the Community and Receive Our Monthly Newsletter Straight to Your Inbox</p>								</div>
-				</div>
-				<div class="elementor-element elementor-element-133e02c elementor-widget elementor-widget-shortcode" data-id="133e02c" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-shortcode"><script>(function() {
-	window.mc4wp = window.mc4wp || {
-		listeners: [],
-		forms: {
-			on: function(evt, cb) {
-				window.mc4wp.listeners.push(
-					{
-						event   : evt,
-						callback: cb
-					}
-				);
-			}
-		}
-	}
-})();
-</script><!-- Mailchimp for WordPress v4.15.0 - https://wordpress.org/plugins/mailchimp-for-wp/ --><form id="mc4wp-form-1" class="mc4wp-form mc4wp-form-11716" method="post" data-id="11716" data-name="Subscribe Form" ><div class="mc4wp-form-fields"><div class="subscribe-form">
-<input type="email" name="EMAIL" placeholder="Your Email Address" required />
-<button class="subscribe-btn" type="submit" value="Sign up"><i class="bi bi-send-fill"></i></button>
-</div></div><label style="display: none !important;">Leave this field empty if you&#039;re human: <input type="text" name="_mc4wp_honeypot" value="" tabindex="-1" autocomplete="off" /></label><input type="hidden" name="_mc4wp_timestamp" value="1795607011" /><input type="hidden" name="_mc4wp_form_id" value="11716" /><input type="hidden" name="_mc4wp_form_element_id" value="mc4wp-form-1" /><div class="mc4wp-response"></div></form><!-- / Mailchimp for WordPress Plugin --></div>
-						</div>
-				</div>
-				</div>
-				</div>
-		<div class="elementor-element elementor-element-ab6e5f9 e-con-full e-flex e-con e-child" data-id="ab6e5f9" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-3f6ee65 elementor-widget elementor-widget-contact-list" data-id="3f6ee65" data-element_type="widget" data-e-type="widget" data-widget_type="contact-list.default">
-				<div class="elementor-widget-container">
-					
-        <div class="contact-media text-left">
-    <ul class="list-unstyled mb-0 contact-info">
-                    <li class="d-inline-flex">
-                                    <div  class="contact-icon">
-                        <i aria-hidden="true" class="flaticon flaticon-pin-1"></i>                    </div>
-                
-                <div class="contact-details">
-                                            <span class="contact-title d-block">Service Area</span>
-                    
-                                            <p class="contact-text mb-0">5th Street, 21st Floor, New York, USA</p>
-                                    </div>
-            </li>
-            </ul>
-</div>
-
-
-        				</div>
-				</div>
-				<div class="elementor-element elementor-element-d578248 elementor-widget elementor-widget-contact-list" data-id="d578248" data-element_type="widget" data-e-type="widget" data-widget_type="contact-list.default">
-				<div class="elementor-widget-container">
-					
-        <div class="contact-media text-left">
-    <ul class="list-unstyled mb-0 contact-info">
-                    <li class="d-inline-flex">
-                                    <div  class="contact-icon">
-                        <i aria-hidden="true" class="flaticon flaticon-email"></i>                    </div>
-                
-                <div class="contact-details">
-                                            <span class="contact-title d-block"> Email Us</span>
-                    
-                                            <a class="contact-text" href="mailto:info@homepro.com">info@homepro.com</a>
-                                    </div>
-            </li>
-            </ul>
-</div>
-
-
-        				</div>
-				</div>
-				<div class="elementor-element elementor-element-3f19255 elementor-widget elementor-widget-contact-list" data-id="3f19255" data-element_type="widget" data-e-type="widget" data-widget_type="contact-list.default">
-				<div class="elementor-widget-container">
-					
-        <div class="contact-media text-left">
-    <ul class="list-unstyled mb-0 contact-info">
-                    <li class="d-inline-flex">
-                                    <div  class="contact-icon">
-                        <i aria-hidden="true" class="flaticon flaticon-telephone"></i>                    </div>
-                
-                <div class="contact-details">
-                                            <span class="contact-title d-block">Call Us</span>
-                    
-                                            <a class="contact-text" href="tel:+15552345678">+1 (555) 234-5678</a>
-                                    </div>
-            </li>
-            </ul>
-</div>
-
-
-        				</div>
-				</div>
-				</div>
-				</div>
+				<div class="elementor-element elementor-element-868c1c6 e-con-full e-flex e-con e-parent" data-id="868c1c6" data-element_type="container" data-e-type="container">
+				<section class="services-hero-banner">
+					<div class="services-hero-bg" style="background-image: url('assets/images/media-34.jpg'); background-position: center center;"></div>
+					<div class="services-hero-overlay"></div>
+					<div class="services-hero-inner">
+						<nav class="services-breadcrumb" aria-label="Breadcrumb">
+							<a href="/">Home</a>
+							<span class="bc-sep">/</span>
+							<a href="/services">Services</a><span class="bc-sep">/</span><span class="bc-current">Property Care</span>
+						</nav>
+						<h1 class="services-hero-title">Property Care</h1>
 					</div>
+				</section>
 				</div>
-		<div class="elementor-element elementor-element-0cdb95c e-con-full e-flex e-con e-child" data-id="0cdb95c" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-b7b293d elementor-widget elementor-widget-marquee-animation" data-id="b7b293d" data-element_type="widget" data-e-type="widget" data-widget_type="marquee-animation.default">
+				<section class="services-intro-heading-sec">
+					<div class="services-intro-container">
+						<h2 id="servicesScrollHeading" class="services-scroll-heading">
+							Complete ongoing upkeep, turnovers, and priority repairs for homes, rentals, and commercial spaces.
+						</h2>
+					</div>
+				</section>
+		<section id="about-who-we-are" class="about-who-section">
+    <div class="about-who-container">
+        <div class="about-who-grid">
+            <div class="about-who-left">
+                <div class="ht-subtitle about-who-sub"><h6>Who Are We?</h6></div>
+                <div class="about-who-stat">
+                    <span class="about-who-num">25+</span>
+                    <span class="about-who-vertical">YEARS OF TRUSTED<br>HANDYMAN</span>
+                </div>
+                <div class="about-who-avatars-row">
+                    <div class="about-who-avatars">
+                        <img src="assets/images/media-10.jpg" alt="Homepro Craftsman">
+                        <img src="assets/images/media-16.jpg" alt="Homepro Technician">
+                        <img src="assets/images/media-22.jpg" alt="Homepro Specialist">
+                    </div>
+                    <span class="about-who-avatars-text">TRUSTED EXPERTS IN HOME<br>REPAIR &amp; MAINTENANCE</span>
+                </div>
+            </div>
+
+            <div class="about-who-right">
+                <p class="about-who-desc">Ideal for busy homeowners and property managers: fast tenant turnover punch-lists, pressure washing, smart lock upgrades, lighting retrofits, and scheduled monthly inspections.</p>
+                <a href="/" class="about-who-link">Let&rsquo;s get your project started today!</a>
+                <div class="about-who-photo-wrap">
+                    <img src="assets/images/media-34.jpg" alt="Homepro Team at Work" class="about-who-photo">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+.key-features-section {
+    background-color: #FFFFFF !important;
+    padding: 85px 0 90px 0 !important;
+    font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif) !important;
+}
+.kf-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+.kf-top-grid {
+    display: grid;
+    grid-template-columns: 0.36fr 0.64fr;
+    gap: 50px;
+    align-items: start;
+    margin-bottom: 50px;
+}
+.kf-watermark-icon {
+    margin-top: 35px;
+    padding-left: 10px;
+}
+.kf-watermark-icon i {
+    font-size: 96px !important;
+    color: rgba(20, 87, 129, 0.1) !important;
+    line-height: 1 !important;
+}
+.key-features-section .theme-title h2 {
+    color: #145781 !important;
+    margin-bottom: 32px !important;
+}
+.key-features-section .theme-title h2 .title-sub {
+    color: #F7C355 !important;
+}
+.kf-features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 36px;
+}
+.kf-feat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+.kf-feat-icon {
+    min-width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.kf-feat-icon i {
+    font-size: 38px !important;
+    color: #F7C355 !important;
+    line-height: 1 !important;
+}
+.kf-feat-text h4 {
+    font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif) !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    color: #145781 !important;
+    margin: 0 0 6px 0 !important;
+}
+.kf-feat-text p {
+    font-size: 14px;
+    color: #64748B;
+    line-height: 1.55;
+    margin: 0;
+}
+.kf-bottom-grid {
+    display: grid;
+    grid-template-columns: 0.36fr 0.64fr;
+    gap: 50px;
+    align-items: center;
+}
+.kf-stats-col {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.kf-stat-num {
+    font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif);
+    font-size: 52px;
+    font-weight: 500;
+    color: #145781;
+    line-height: 1.05;
+    margin-bottom: 4px;
+}
+.kf-stat-label {
+    font-size: 14.5px;
+    color: #64748B;
+    font-weight: 400;
+}
+.kf-image-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(20, 87, 129, 0.1);
+}
+.kf-main-img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+}
+@media (max-width: 991px) {
+    .kf-top-grid, .kf-bottom-grid { grid-template-columns: 1fr; gap: 35px; }
+    .kf-watermark-icon { display: none; }
+    .kf-stats-col { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+}
+@media (max-width: 600px) {
+    .kf-features-grid { grid-template-columns: 1fr; }
+    .kf-main-img { height: 260px; }
+}
+</style>
+<div class="elementor-element elementor-element-e8fa7a5 e-con-full primary-bg e-flex e-con e-parent" data-id="e8fa7a5" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-4cc21b7 elementor-widget elementor-widget-marquee-animation" data-id="4cc21b7" data-element_type="widget" data-e-type="widget" data-widget_type="marquee-animation.default">
 				<div class="elementor-widget-container">
 					    <div class="marquee-wrap style2 pause-on-hover">
-        <div class="marquee-inner " style="--scroll-speed: 200s;">
+        <div class="marquee-inner " style="--scroll-speed: 80s;">
             <div class="marquee-content">
                                     <div class="marquee-text">
-                        <span>Handyman</span>
+                        <span>Plumbing</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>Plumber</span>
+                        <span>Electrical</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>Electrician</span>
-                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
-                                    <div class="marquee-text">
-                        <span>Cleaning</span>
-                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
-                                    <div class="marquee-text">
-                        <span>Air Conditioner</span>
+                        <span>HVAC</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
                         <span>Carpentry</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
+                        <span>Renovation</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Cleaning</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
                         <span>Painting</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>Tv Mounting</span>
+                        <span>Maintenance</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>Windows &amp; Doors</span>
+                        <span>Repair</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>HAVC</span>
+                        <span>Install</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                 <!-- Duplicate the list for seamless looping -->
                                     <div class="marquee-text">
-                        <span>Handyman</span>
+                        <span>Plumbing</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>Plumber</span>
+                        <span>Electrical</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>Electrician</span>
-                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
-                                    <div class="marquee-text">
-                        <span>Cleaning</span>
-                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
-                                    <div class="marquee-text">
-                        <span>Air Conditioner</span>
+                        <span>HVAC</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
                         <span>Carpentry</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
+                        <span>Renovation</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Cleaning</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
                         <span>Painting</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>Tv Mounting</span>
+                        <span>Maintenance</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>Windows &amp; Doors</span>
+                        <span>Repair</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                                     <div class="marquee-text">
-                        <span>HAVC</span>
+                        <span>Install</span>
                         <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
                             </div>
         </div>
@@ -2593,501 +2189,859 @@ a, button, .btn, input, textarea, select, input[type="submit"],
     				</div>
 				</div>
 				</div>
-		<div class="elementor-element elementor-element-d8ad5fa e-flex e-con-boxed e-con e-child" data-id="d8ad5fa" data-element_type="container" data-e-type="container">
+		<div class="elementor-element elementor-element-4b2d1f8 e-flex e-con-boxed e-con e-parent" data-id="4b2d1f8" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
 					<div class="e-con-inner">
-		<div class="elementor-element elementor-element-a12878f e-con-full white-bg footer-btm-shape e-flex e-con e-child" data-id="a12878f" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-ae79260 elementor-widget__width-initial elementor-absolute elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="ae79260" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;}" data-widget_type="divider.default">
+		<div class="elementor-element elementor-element-eb3f90c e-con-full e-flex e-con e-child" data-id="eb3f90c" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-ab03ba1 elementor-widget__width-initial elementor-widget-tablet__width-inherit elementor-widget elementor-widget-title" data-id="ab03ba1" data-element_type="widget" data-e-type="widget" data-widget_type="title.default">
 				<div class="elementor-widget-container">
-							<div class="elementor-divider">
-			<span class="elementor-divider-separator">
-						</span>
-		</div>
-						</div>
+					        <div class="theme-title style-1  text-center">
+                            <div class="ht-subtitle"><h6>Our Handyman Experts</h6></div>
+                        <h2 class="text-anime-style">Experienced Hands Delivering <span class="title-sub">Quality Work</span></h2>
+            <div></div>
+        </div>
+        				</div>
 				</div>
-				<div class="elementor-element elementor-element-01970d5 elementor-widget__width-initial elementor-absolute elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="01970d5" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;}" data-widget_type="divider.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-divider">
-			<span class="elementor-divider-separator">
-						</span>
-		</div>
-						</div>
 				</div>
-				<div class="elementor-element elementor-element-129ed27 elementor-widget__width-initial elementor-widget elementor-widget-text-editor" data-id="129ed27" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+		<div class="elementor-element elementor-element-7cad747 e-grid e-con-full e-con e-child" data-id="7cad747" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-57cfb90 elementor-widget elementor-widget-our-team" data-id="57cfb90" data-element_type="widget" data-e-type="widget" data-widget_type="our-team.default">
 				<div class="elementor-widget-container">
-									<p>© 2026, Homepro. All Rights Reserved.</p>								</div>
+					<div class="team-swiper-slider"><div class="swiper team-swiper" data-swiper="{&quot;loop&quot;:true,&quot;centeredSlides&quot;:false,&quot;speed&quot;:1500,&quot;spaceBetween&quot;:30,&quot;slidesPerView&quot;:3,&quot;autoplay&quot;:{&quot;delay&quot;:5000,&quot;disableOnInteraction&quot;:false},&quot;pagination&quot;:{&quot;el&quot;:&quot;.swiper-pagination-team_slider_6b06bb5abc7f2&quot;,&quot;clickable&quot;:true},&quot;navigation&quot;:{&quot;nextEl&quot;:&quot;.swiper-button-next-team_slider_6b06bb5abc7f2&quot;,&quot;prevEl&quot;:&quot;.swiper-button-prev-team_slider_6b06bb5abc7f2&quot;},&quot;breakpoints&quot;:{&quot;0&quot;:{&quot;slidesPerView&quot;:1,&quot;spaceBetween&quot;:10},&quot;576&quot;:{&quot;slidesPerView&quot;:1,&quot;spaceBetween&quot;:10},&quot;768&quot;:{&quot;slidesPerView&quot;:2,&quot;spaceBetween&quot;:20},&quot;1024&quot;:{&quot;slidesPerView&quot;:2,&quot;spaceBetween&quot;:30},&quot;1200&quot;:{&quot;slidesPerView&quot;:3,&quot;spaceBetween&quot;:30}},&quot;effect&quot;:&quot;slide&quot;}" data-uid="team_slider_6b06bb5abc7f2"><div class="swiper-wrapper"><div class="swiper-slide"><div class="team-member">
+   
+        <div class="team-images">
+
+            
+                <img loading="lazy" decoding="async" width="800" height="800" src="assets/images/media-83.jpg" class="attachment-full size-full wp-image-16604" alt="" srcset="assets/images/media-83.jpg 800w, assets/images/media-80.jpg 600w, assets/images/media-77.jpg 100w, assets/images/media-79.jpg 300w, assets/images/media-78.jpg 150w, assets/images/media-82.jpg 768w, assets/images/media-81.jpg 700w" sizes="(max-width: 800px) 100vw, 800px" />
+            
+            
+<div class="team-share-icon"><span></span></div>
+
+<ul class="team-social-icon list-unstyled mb-0">
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-facebook-app-symbol"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-twitter"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-whatsapp"></i>
+
+    </a>
+</li>
+
+
+</ul>
+
+
+
+        </div>
+
+        
+    <div class="team-desc">
+            <div class="team-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Morgan Peaks                </a>
+            </h4>
+        </div>
+    
+        <span class="team-subtitle">Plumber</span>
+        </div>
+</div>
+</div><div class="swiper-slide"><div class="team-member">
+   
+        <div class="team-images">
+
+            
+                <img loading="lazy" decoding="async" width="800" height="800" src="assets/images/media-62.jpg" class="attachment-full size-full wp-image-16601" alt="" srcset="assets/images/media-62.jpg 800w, assets/images/media-59.jpg 600w, assets/images/media-56.jpg 100w, assets/images/media-58.jpg 300w, assets/images/media-57.jpg 150w, assets/images/media-61.jpg 768w, assets/images/media-60.jpg 700w" sizes="(max-width: 800px) 100vw, 800px" />
+            
+            
+<div class="team-share-icon"><span></span></div>
+
+<ul class="team-social-icon list-unstyled mb-0">
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-facebook-app-symbol"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-twitter"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-whatsapp"></i>
+
+    </a>
+</li>
+
+
+</ul>
+
+
+
+        </div>
+
+        
+    <div class="team-desc">
+            <div class="team-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Ashlyn River                </a>
+            </h4>
+        </div>
+    
+        <span class="team-subtitle">Handyman</span>
+        </div>
+</div>
+</div><div class="swiper-slide"><div class="team-member">
+   
+        <div class="team-images">
+
+            
+                <img loading="lazy" decoding="async" width="800" height="800" src="assets/images/media-97.jpg" class="attachment-full size-full wp-image-16606" alt="" srcset="assets/images/media-97.jpg 800w, assets/images/media-94.jpg 600w, assets/images/media-91.jpg 100w, assets/images/media-93.jpg 300w, assets/images/media-92.jpg 150w, assets/images/media-96.jpg 768w, assets/images/media-95.jpg 700w" sizes="(max-width: 800px) 100vw, 800px" />
+            
+            
+<div class="team-share-icon"><span></span></div>
+
+<ul class="team-social-icon list-unstyled mb-0">
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-facebook-app-symbol"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-twitter"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-whatsapp"></i>
+
+    </a>
+</li>
+
+
+</ul>
+
+
+
+        </div>
+
+        
+    <div class="team-desc">
+            <div class="team-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Tania Shaine                </a>
+            </h4>
+        </div>
+    
+        <span class="team-subtitle">Technician</span>
+        </div>
+</div>
+</div><div class="swiper-slide"><div class="team-member">
+   
+        <div class="team-images">
+
+            
+                <img loading="lazy" decoding="async" width="800" height="800" src="assets/images/media-69.jpg" class="attachment-full size-full wp-image-16602" alt="" srcset="assets/images/media-69.jpg 800w, assets/images/media-66.jpg 600w, assets/images/media-63.jpg 100w, assets/images/media-65.jpg 300w, assets/images/media-64.jpg 150w, assets/images/media-68.jpg 768w, assets/images/media-67.jpg 700w" sizes="(max-width: 800px) 100vw, 800px" />
+            
+            
+<div class="team-share-icon"><span></span></div>
+
+<ul class="team-social-icon list-unstyled mb-0">
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-facebook-app-symbol"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-twitter"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-whatsapp"></i>
+
+    </a>
+</li>
+
+
+</ul>
+
+
+
+        </div>
+
+        
+    <div class="team-desc">
+            <div class="team-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Preston Harley                </a>
+            </h4>
+        </div>
+    
+        <span class="team-subtitle">Installer</span>
+        </div>
+</div>
+</div><div class="swiper-slide"><div class="team-member">
+   
+        <div class="team-images">
+
+            
+                <img loading="lazy" decoding="async" width="800" height="800" src="assets/images/media-76.jpg" class="attachment-full size-full wp-image-16603" alt="" srcset="assets/images/media-76.jpg 800w, assets/images/media-73.jpg 600w, assets/images/media-70.jpg 100w, assets/images/media-72.jpg 300w, assets/images/media-71.jpg 150w, assets/images/media-75.jpg 768w, assets/images/media-74.jpg 700w" sizes="(max-width: 800px) 100vw, 800px" />
+            
+            
+<div class="team-share-icon"><span></span></div>
+
+<ul class="team-social-icon list-unstyled mb-0">
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-facebook-app-symbol"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-twitter"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-whatsapp"></i>
+
+    </a>
+</li>
+
+
+</ul>
+
+
+
+        </div>
+
+        
+    <div class="team-desc">
+            <div class="team-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Violet Jessie                </a>
+            </h4>
+        </div>
+    
+        <span class="team-subtitle">Electrician</span>
+        </div>
+</div>
+</div><div class="swiper-slide"><div class="team-member">
+   
+        <div class="team-images">
+
+            
+                <img loading="lazy" decoding="async" width="800" height="800" src="assets/images/media-90.jpg" class="attachment-full size-full wp-image-16605" alt="" srcset="assets/images/media-90.jpg 800w, assets/images/media-87.jpg 600w, assets/images/media-84.jpg 100w, assets/images/media-86.jpg 300w, assets/images/media-85.jpg 150w, assets/images/media-89.jpg 768w, assets/images/media-88.jpg 700w" sizes="(max-width: 800px) 100vw, 800px" />
+            
+            
+<div class="team-share-icon"><span></span></div>
+
+<ul class="team-social-icon list-unstyled mb-0">
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-facebook-app-symbol"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-twitter"></i>
+
+    </a>
+</li>
+
+
+<li>
+    <a href="#"
+       target="_blank"       >
+
+        <i class="flaticon flaticon-whatsapp"></i>
+
+    </a>
+</li>
+
+
+</ul>
+
+
+
+        </div>
+
+        
+    <div class="team-desc">
+            <div class="team-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Damon Keely                </a>
+            </h4>
+        </div>
+    
+        <span class="team-subtitle">Supervisor</span>
+        </div>
+</div>
+</div></div><div class="swiper-nav-none"></div></div></div>				
+<div class="swiper-button-prev swiper-button-prev-team_slider_6b06bb5abc7f2 team-nav-arrow"></div>
+<div class="swiper-button-next swiper-button-next-team_slider_6b06bb5abc7f2 team-nav-arrow"></div>
+</div>
 				</div>
 				</div>
 					</div>
 				</div>
-				<div class="elementor-element elementor-element-ae4190c blobs-wrapper elementor-widget elementor-widget-html" data-id="ae4190c" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+		<!-- ================= 4-STEP SIMPLE PROCESS SECTION (EXACT AIRY DESIGN) ================= -->
+<section id="simple-steps" class="simple-steps-section">
+    <!-- Delicate Top Corner Sparkles -->
+    <svg class="steps-sparkle steps-sparkle-left" width="38" height="38" viewBox="0 0 38 38" fill="none">
+        <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z" stroke="#CBD5E1" stroke-width="1.2"/>
+        <path d="M27 17L28 21L32 22L28 23L27 27L26 23L22 22L26 21L27 17Z" stroke="#CBD5E1" stroke-width="1.2"/>
+    </svg>
+    <svg class="steps-sparkle steps-sparkle-right" width="38" height="38" viewBox="0 0 38 38" fill="none">
+        <path d="M24 4L25.5 10.5L32 12L25.5 13.5L24 20L22.5 13.5L16 12L22.5 10.5L24 4Z" stroke="#CBD5E1" stroke-width="1.2"/>
+        <path d="M10 19L11 23L15 24L11 25L10 29L9 25L5 24L9 23L10 19Z" stroke="#CBD5E1" stroke-width="1.2"/>
+    </svg>
+
+    <div class="simple-steps-container">
+        <div class="theme-title style-1 text-center">
+            <div class="ht-subtitle"><h6>Working Process</h6></div>
+            <h2 class="text-anime-style">Get Amazing Service By Homepro<br>Just By Following <span class="title-sub">Simple Steps</span></h2>
+        </div>
+
+        <div class="steps-flow-wrapper">
+            <!-- Smooth Dashed Wave + Paper Plane SVG -->
+            <svg class="steps-wave-svg" viewBox="0 0 1200 180" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M-10 72 C 95 160, 235 165, 360 95 C 485 25, 595 20, 725 85 C 855 150, 995 145, 1165 32" stroke="#D8E0E8" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>
+                <path d="M1160 24 L1188 22 L1172 44 L1168 33 L1160 24 Z M1168 33 L1188 22" stroke="#94A3B8" stroke-width="1.4" stroke-linejoin="round" fill="#FFFFFF"/>
+            </svg>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-circle-wrap">
+                        <span class="step-badge">01</span>
+                        <div class="step-circle">
+                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#145781" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="11" y="8" width="30" height="36" rx="4"/>
+                                <path d="M19 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
+                                <path d="M18 19h16M18 27h16M18 35h10"/>
+                                <path d="M33 33l3 3 5-6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h4>Book Online Form</h4>
+                    <p>Just fill up the form of needs</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-circle-wrap">
+                        <span class="step-badge">02</span>
+                        <div class="step-circle">
+                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#145781" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 24v16H11V24h6z"/>
+                                <path d="M17 24l6-11a3 3 0 0 1 5.5 1.7V21h9a3 3 0 0 1 2.9 3.7l-2.6 11A3 3 0 0 1 34.9 38H17"/>
+                                <path d="M34 9l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h4>Get Confirmation</h4>
+                    <p>Our help desk available for order</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-circle-wrap">
+                        <span class="step-badge">03</span>
+                        <div class="step-circle">
+                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#145781" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M33 11a7 7 0 0 0-9.4 9.4L12 32a3 3 0 1 0 4.2 4.2l11.6-11.6A7 7 0 0 0 37.2 15l-4.2 4.2-3.5-3.5L33 11z"/>
+                                <path d="M16 14l4 4M35 33l4 4"/>
+                                <circle cx="38" cy="36" r="4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h4>Service with Care</h4>
+                    <p>Handyman team will catch you up</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-circle-wrap">
+                        <span class="step-badge">04</span>
+                        <div class="step-circle">
+                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#145781" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 24L26 10l17 14"/>
+                                <path d="M14 21v19h24V21"/>
+                                <path d="M21 30l3.5 3.5 7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h4>Enjoy Perfection</h4>
+                    <p>And have the reliable surround</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+.simple-steps-section {
+    background-color: #FFFFFF !important;
+    padding: 85px 0 90px 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif) !important;
+}
+.steps-sparkle { position: absolute; pointer-events: none; opacity: 0.75; }
+.steps-sparkle-left { top: 42px; left: 42px; }
+.steps-sparkle-right { top: 42px; right: 42px; }
+.simple-steps-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+.steps-flow-wrapper { position: relative; margin-top: 52px; }
+.steps-wave-svg { position: absolute; top: 4px; left: 0; width: 100%; height: 165px; z-index: 1; pointer-events: none; }
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; z-index: 2; }
+.step-card { text-align: center; padding: 0 8px; }
+.step-circle-wrap { position: relative; width: 146px; height: 146px; margin: 0 auto 22px auto; }
+.step-circle {
+    width: 100%; height: 100%; border-radius: 50%; background: #FFFFFF;
+    border: 1.5px solid #EDF2F7;
+    box-shadow: 0 10px 30px rgba(20, 87, 129, 0.05);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease;
+}
+.step-card:hover .step-circle {
+    border-color: #F7C355;
+    box-shadow: 0 14px 34px rgba(247, 195, 85, 0.18);
+    transform: translateY(-4px);
+}
+.step-badge {
+    position: absolute; top: 2px; right: 4px; width: 40px; height: 40px; border-radius: 50%;
+    background: #F7C355; color: #145781;
+    font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif);
+    font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(247, 195, 85, 0.3); z-index: 3;
+}
+.step-card h4 {
+    font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif) !important;
+    font-size: 18px !important; font-weight: 500 !important;
+    color: #145781 !important; margin: 0 0 6px 0 !important;
+}
+.step-card p {
+    font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif) !important;
+    font-size: 14px; font-weight: 400; color: #64748B; margin: 0; line-height: 1.5;
+}
+@media (max-width: 991px) {
+    .steps-wave-svg { display: none; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 35px; }
+    .simple-steps-section .theme-title h2 { font-size: 30px !important; }
+}
+@media (max-width: 575px) { .steps-grid { grid-template-columns: 1fr; } }
+</style>
+
+		<div class="elementor-element elementor-element-dfa34fd e-con-full e-flex e-con e-parent" data-id="dfa34fd" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-f756a1d elementor-widget elementor-widget-marquee-animation" data-id="f756a1d" data-element_type="widget" data-e-type="widget" data-widget_type="marquee-animation.default">
+				<div class="elementor-widget-container">
+					    <div class="marquee-wrap style1 pause-on-hover">
+        <div class="marquee-inner " style="--scroll-speed: 200s;">
+            <div class="marquee-content">
+                                    <div class="marquee-text">
+                        <span>Plumbing</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Electrical</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>HVAC</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Carpentry</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Renovation</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Cleaning</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Painting</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Maintenance</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Repair</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Install</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                <!-- Duplicate the list for seamless looping -->
+                                    <div class="marquee-text">
+                        <span>Plumbing</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Electrical</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>HVAC</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Carpentry</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Renovation</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Cleaning</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Painting</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Maintenance</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Repair</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                                    <div class="marquee-text">
+                        <span>Install</span>
+                        <i aria-hidden="true" class="flaticon flaticon-asterisk-1"></i>                    </div>
+                            </div>
+        </div>
+    </div>
+    				</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-0c49499 e-con-full e-flex e-con e-parent" data-id="0c49499" data-element_type="container" data-e-type="container">
+		<div class="elementor-element elementor-element-6797b33 e-con-full e-flex e-con e-child" data-id="6797b33" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				</div>
+		<div class="elementor-element elementor-element-132c1af e-con-full e-flex e-con e-child" data-id="132c1af" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-635a522 elementor-widget__width-initial elementor-widget-tablet__width-inherit elementor-widget elementor-widget-text-editor" data-id="635a522" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Book your handyman service today and get the help you need without delay. Whether this is your first request or you’ve used our services before, the simple online form lets you pick a convenient time and get your tasks handled quickly and reliably.</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-9a3c11d elementor-widget elementor-widget-image" data-id="9a3c11d" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img loading="lazy" decoding="async" width="720" height="360" src="assets/images/media-3.png" class="attachment-full size-full wp-image-641" alt="" srcset="assets/images/media-3.png 720w, assets/images/media-2.png 600w, assets/images/media-1.png 300w" sizes="(max-width: 720px) 100vw, 720px" />															</div>
+				</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-eedccf6 e-flex e-con-boxed e-con e-parent" data-id="eedccf6" data-element_type="container" data-e-type="container">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-df5d9fe e-con-full e-flex e-con e-child" data-id="df5d9fe" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-617e90a elementor-widget elementor-widget-text-editor" data-id="617e90a" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Schedule a quick visit from our professional handyman team for repairs, installations, or maintenance at your preferred time.</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-0000177 elementor-widget elementor-widget-contact-list" data-id="0000177" data-element_type="widget" data-e-type="widget" data-widget_type="contact-list.default">
 				<div class="elementor-widget-container">
 					
-  <div class="ht-blob ht-blob-one"></div>
-  <div class="ht-blob ht-blob-two"></div>
-
-				</div>
-				</div>
-				</div>
-				</div>
-		</div>		</footer>
-	</div><!-- #page -->
-
-<script>(function() {function maybePrefixUrlField () {
-  const value = this.value.trim()
-  if (value !== '' && value.indexOf('http') !== 0) {
-    this.value = 'http://' + value
-  }
-}
-
-const urlFields = document.querySelectorAll('.mc4wp-form input[type="url"]')
-for (let j = 0; j < urlFields.length; j++) {
-  urlFields[j].addEventListener('blur', maybePrefixUrlField)
-}
-})();</script><!-- back-to-top start -->
-<div class="scroll-top">
-  <span class="left-bar"></span>
-  <span class="right-bar"></span>
-  <svg width="40" height="40">
-    <line class="top" x1="0" y1="0" x2="120" y2="0" />
-    <line class="left" x1="0" y1="40" x2="0" y2="-80" />
-    <line class="bottom" x1="40" y1="40" x2="-80" y2="40" />
-    <line class="right" x1="40" y1="0" x2="40" y2="1200" />
-  </svg>
+        <div class="contact-media text-left">
+    <ul class="list-unstyled mb-0 contact-info">
+                    <li class="d-flex">
+                                    <div  class="contact-icon">
+                        <i aria-hidden="true" class="flaticon flaticon-email-2"></i>                    </div>
+                
+                <div class="contact-details">
+                                            <span class="contact-title d-block">Request Confirmed</span>
+                    
+                                            <a class="contact-text" href="mailto:info@homepro.com">info@homepro.com</a>
+                                    </div>
+            </li>
+            </ul>
 </div>
-<!-- back-to-top end -->
-			<script>
-				( () => {
-					const lazyloadRunObserver = () => {
-						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
-						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
-							entries.forEach( ( entry ) => {
-								if ( entry.isIntersecting ) {
-									let lazyloadBackground = entry.target;
-									if( lazyloadBackground ) {
-										lazyloadBackground.classList.add( 'e-lazyloaded' );
-									}
-									lazyloadBackgroundObserver.unobserve( entry.target );
-								}
-							});
-						}, { rootMargin: '200px 0px 200px 0px' } );
-						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
-							lazyloadBackgroundObserver.observe( lazyloadBackground );
-						} );
-					};
-					const events = [
-						'DOMContentLoaded',
-						'elementor/lazyload/observe',
-					];
-					events.forEach( ( event ) => {
-						document.addEventListener( event, lazyloadRunObserver );
-					} );
-				} )();
-			</script>
-			<script id="wc-no-js">
-		(function () {
-			var c = document.body.className;
-			c = c.replace(/woocommerce-no-js/, 'woocommerce-js');
-			document.body.className = c;
-		})();
-		
-</script>
-<script id="wp-hooks-js" src="assets/js/15-hooks.min.js"></script>
-<script id="wp-i18n-js" src="assets/js/16-i18n.min.js"></script>
-<script id="wp-i18n-js-after">
-wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
-</script>
-
-<script id="elementor-webpack-runtime-js" src="assets/js/3-webpack.runtime.min.js"></script>
-<script id="elementor-frontend-modules-js" src="assets/js/1-frontend-modules.min.js"></script>
-<script id="jquery-ui-core-js-before">
-jQuery.uiBackCompat = true;
-</script>
-<script id="jquery-ui-core-js" src="assets/js/18-core.min.js"></script>
-<script id="elementor-frontend-js-before">
-var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":true},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":true},"version":"4.4.1","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"import-export-customization":true},"urls":{"assets":"assets/","ajaxurl":"#","uploadUrl":"assets/images"},"nonces":{"floatingButtonsClickTracking":"cb25c3eb54","atomicFormsSendForm":"0ed133e2cc"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet","viewport_laptop"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":5976,"title":"Homepro%20%E2%80%93%20Home%20Services","excerpt":"","featuredImage":false}};
-</script>
-<script id="elementor-frontend-js" src="assets/js/2-frontend.min.js"></script>
-<script id="jquery-numerator-js" src="assets/js/4-jquery-numerator.min.js"></script>
-<script id="bootstrap-js" src="assets/js/7-bootstrap.bundle.min.js"></script>
-<script id="magnific-popup-js" src="assets/js/10-jquery.magnific-popup.min.js"></script>
-<script id="gsap-js" src="assets/js/9-gsap.min.js"></script>
-<script id="lenis-js" src="assets/js/11-lenis.min.js"></script>
-<script id="scrolltrigger-js" src="assets/js/12-scrolltrigger.min.js"></script>
-<script id="split-type-js" src="assets/js/13-split-type.min.js"></script>
-<script id="gsap-script-js" src="assets/js/8-gsap-script.js"></script>
-<script id="swiper-js" src="assets/js/5-swiper.min.js"></script>
-<script id="faltu-main-js" src="assets/js/14-theme-script.js"></script>
-<script id="ht-slider-init-js" src="assets/js/6-swipers-init.js"></script>
 
 
-<script id="apna-entrance-animations">
-(function(){
-function initAnimations() {
-    var seen = new Set();
-    var allObserved = [];
-
-    function markVisible(el) {
-        el.classList.add('apna-visible');
-    }
-
-    var revealObs = new IntersectionObserver(function(entries, obs) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                markVisible(entry.target);
-                obs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.02, rootMargin: '80px 0px 40px 0px' });
-
-    function collect(sel, dirClass, delaySec) {
-        document.querySelectorAll(sel).forEach(function(el) {
-            if (seen.has(el)) return;
-            seen.add(el);
-            el.classList.add('apna-reveal');
-            if (dirClass) el.classList.add(dirClass);
-            if (delaySec) el.style.transitionDelay = delaySec + 's';
-            allObserved.push(el);
-            revealObs.observe(el);
-        });
-    }
-
-    function collectGrid(sel, dirClass) {
-        document.querySelectorAll(sel).forEach(function(el, idx) {
-            if (seen.has(el)) return;
-            seen.add(el);
-            el.classList.add('apna-reveal');
-            if (dirClass) el.classList.add(dirClass);
-            el.style.transitionDelay = ((idx % 6) * 0.09) + 's';
-            allObserved.push(el);
-            revealObs.observe(el);
-        });
-    }
-
-    /* 1. WHOLE SECTIONS: Fade up from bottom to top */
-    document.querySelectorAll(
-        'section:not([class*="hero-banner"]), ' +
-        '.elementor-5976 > .e-parent:not(.elementor-element-868c1c6):not(.elementor-element-d5b5ee7):not(.elementor-element-1e69975):not(.elementor-element-e8fa7a5), ' +
-        '.sd-section'
-    ).forEach(function(sec) {
-        if (seen.has(sec)) return;
-        seen.add(sec);
-        sec.classList.add('apna-reveal', 'apna-section-up');
-        allObserved.push(sec);
-        revealObs.observe(sec);
-    });
-
-    /* 2. SCROLL-REVEAL HEADINGS (safe slide-up + fade, never hidden) */
-    collect('#aboutScrollHeading, #servicesScrollHeading, #projectsScrollHeading, #blogScrollHeading, .about-scroll-heading, .services-scroll-heading, .projects-scroll-heading, .blog-scroll-heading', '', 0.12);
-
-    /* 3. ALL SECTION HEADINGS (.theme-title) */
-    document.querySelectorAll('.theme-title').forEach(function(block) {
-        var sub = block.querySelector('.ht-subtitle, .faltu-sub-title, .sub-title');
-        var h = block.querySelector('h1, h2, h3');
-        var p = block.querySelector('p');
-        if (sub && !seen.has(sub)) {
-            seen.add(sub);
-            sub.classList.add('apna-reveal', 'apna-from-left');
-            allObserved.push(sub);
-            revealObs.observe(sub);
-        }
-        if (h && !seen.has(h)) {
-            seen.add(h);
-            h.classList.add('apna-reveal');
-            h.style.transitionDelay = '0.08s';
-            allObserved.push(h);
-            revealObs.observe(h);
-        }
-        if (p && !seen.has(p)) {
-            seen.add(p);
-            p.classList.add('apna-reveal');
-            p.style.transitionDelay = '0.16s';
-            allObserved.push(p);
-            revealObs.observe(p);
-        }
-    });
-
-    /* 4. ALL CONTENT IMAGES: Side-slide + blur-to-sharp alternating left/right */
-    var imgSelector = [
-        '.service-image img',
-        '.portfolio-image img',
-        '.post-image img',
-        '.about-who-photo',
-        '.proj-clean-img-wrap img',
-        '.team-images img',
-        '.kf-image-col img',
-        '.why-img-frame img',
-        '.proj-experts-collage img',
-        '.fx-exp-right img',
-        '.sd-overview-img img',
-        '.sd-gallery-img img',
-        '.elementor-element-adb99f1 img'
-    ].join(', ');
-    var imgIdx = 0;
-    document.querySelectorAll(imgSelector).forEach(function(img) {
-        if (seen.has(img)) return;
-        seen.add(img);
-        var cls = (imgIdx % 2 === 0) ? 'apna-img-blur-left' : 'apna-img-blur-right';
-        img.classList.add('apna-reveal', cls);
-        img.style.transitionDelay = ((imgIdx % 3) * 0.08) + 's';
-        imgIdx++;
-        allObserved.push(img);
-        revealObs.observe(img);
-    });
-
-    /* 5. CARDS, COLUMNS, GRIDS & BUTTONS */
-    collectGrid('.service-item');
-    collectGrid('.portfolio-item');
-    collectGrid('.post-item');
-    collectGrid('.testimonial');
-    collectGrid('.step-card');
-    collectGrid('.kf-feat-item');
-    collectGrid('.kf-stat-block', 'apna-from-right');
-    collectGrid('.fx-stat-card');
-    collectGrid('.why-clean-list li');
-    collectGrid('.proj-clean-card');
-    collectGrid('.proj-checks-grid .proj-check-item');
-    collectGrid('.team-swiper .swiper-slide');
-    collectGrid('.sd-include-card');
-    collectGrid('.sd-other-card');
-    collect('.why-choose-left, .kf-top-left, .about-who-left, .proj-experts-collage, .contact-info-col, .sd-overview-left', 'apna-from-left');
-    collect('.why-choose-right, .kf-top-right, .about-who-right, .proj-experts-content, .contact-form-col, .sd-overview-right', 'apna-from-right');
-    collect('#colophon .elementor-element-39c6e09', '');
-    collectGrid('#colophon .e-con-inner > .e-con-child');
-
-    /* 6. FALLBACK VISIBILITY CHECK (guarantees nothing stays stuck invisible) */
-    function checkAllVisible() {
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        allObserved.forEach(function(el) {
-            if (el.classList.contains('apna-visible')) return;
-            var rect = el.getBoundingClientRect();
-            if (rect.top < vh + 60) {
-                markVisible(el);
-                revealObs.unobserve(el);
-            }
-        });
-    }
-    requestAnimationFrame(checkAllVisible);
-    setTimeout(checkAllVisible, 250);
-    setTimeout(checkAllVisible, 900);
-    window.addEventListener('scroll', checkAllVisible, { passive: true });
-    window.addEventListener('load', checkAllVisible);
-
-    /* 7. CONNECTING DOTS CONSTELLATION EFFECT ON HERO BANNERS & DARK SECTIONS */
-    function attachDotsCanvas(container, dotColor, lineColor, count) {
-        if (!container || container.querySelector('.apna-dots-canvas')) return;
-        var cs = getComputedStyle(container);
-        if (cs.position === 'static') container.style.position = 'relative';
-        var canvas = document.createElement('canvas');
-        canvas.className = 'apna-dots-canvas';
-        container.insertBefore(canvas, container.firstChild);
-        var ctx = canvas.getContext('2d');
-        var w = 0, h = 0, dots = [], active = false;
-
-        function resize() {
-            w = canvas.width = container.offsetWidth || 800;
-            h = canvas.height = container.offsetHeight || 400;
-            if (!dots.length) {
-                for (var i = 0; i < count; i++) {
-                    dots.push({
-                        x: Math.random() * w,
-                        y: Math.random() * h,
-                        vx: (Math.random() - 0.5) * 0.55,
-                        vy: (Math.random() - 0.5) * 0.55,
-                        r: 1.8 + Math.random() * 2.2
-                    });
-                }
-            }
-        }
-        resize();
-        window.addEventListener('resize', resize);
-
-        var cObs = new IntersectionObserver(function(entries) {
-            active = entries[0].isIntersecting;
-            if (active) draw();
-        }, { threshold: 0.01 });
-        cObs.observe(container);
-
-        function draw() {
-            if (!active) return;
-            ctx.clearRect(0, 0, w, h);
-            for (var i = 0; i < dots.length; i++) {
-                var d = dots[i];
-                d.x += d.vx; d.y += d.vy;
-                if (d.x < 0 || d.x > w) d.vx *= -1;
-                if (d.y < 0 || d.y > h) d.vy *= -1;
-
-                ctx.beginPath();
-                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                ctx.fillStyle = dotColor;
-                ctx.fill();
-
-                for (var j = i + 1; j < dots.length; j++) {
-                    var d2 = dots[j];
-                    var dx = d.x - d2.x, dy = d.y - d2.y;
-                    var dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 135) {
-                        ctx.beginPath();
-                        ctx.moveTo(d.x, d.y);
-                        ctx.lineTo(d2.x, d2.y);
-                        ctx.strokeStyle = lineColor.replace('ALPHA', (0.28 * (1 - dist / 135)).toFixed(3));
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(draw);
-        }
-    }
-
-    document.querySelectorAll(
-        '.about-hero-banner, .services-hero-banner, .projects-hero-banner, .blog-hero-banner, .contact-hero-banner, .sd-hero-banner, .elementor-element-868c1c6'
-    ).forEach(function(el) {
-        attachDotsCanvas(el, 'rgba(247, 195, 85, 0.55)', 'rgba(255, 255, 255, ALPHA)', 26);
-    });
-    document.querySelectorAll('.why-choose-us-section, .fx-experience-banner').forEach(function(el) {
-        attachDotsCanvas(el, 'rgba(20, 87, 129, 0.22)', 'rgba(20, 87, 129, ALPHA)', 22);
-    });
-
-    /* 8. UNIVERSAL SCROLL-TRIGGERED NUMBER COUNTER */
-    var numEls = document.querySelectorAll(
-        '.about-big-text, .about-who-num, .proj-exp-num, .fx-stat-num, .kf-stat-num, [data-counter]'
-    );
-    numEls.forEach(function(el) {
-        if (el.dataset.counterDone) return;
-        var firstNode = Array.from(el.childNodes).find(function(n){
-            return n.nodeType === 3 && n.textContent.trim().length > 0;
-        });
-        if (!firstNode) return;
-        var raw = firstNode.textContent.trim();
-        var m = raw.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
-        if (!m) return;
-        var numStr = m[1], suffix = m[2] || '';
-        var hasComma = numStr.includes(',');
-        var decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0;
-        var targetVal = parseFloat(numStr.replace(/,/g,''));
-        if (isNaN(targetVal)) return;
-        firstNode.textContent = (0).toFixed(decimals) + suffix;
-        var cObs = new IntersectionObserver(function(entries, obs) {
-            entries.forEach(function(entry) {
-                if (!entry.isIntersecting || el.dataset.counterDone) return;
-                el.dataset.counterDone = '1';
-                obs.unobserve(el);
-                var t0 = performance.now(), dur = 1500;
-                function tick(now) {
-                    var t = Math.min(1,(now-t0)/dur);
-                    var eased = 1 - Math.pow(1-t,3);
-                    var cur = targetVal * eased;
-                    var fmt = decimals > 0 ? cur.toFixed(decimals) : Math.round(cur).toString();
-                    if (hasComma) {
-                        var parts = fmt.split('.');
-                        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
-                        fmt = parts.join('.');
-                    }
-                    firstNode.textContent = fmt + suffix;
-                    if (t < 1) requestAnimationFrame(tick);
-                }
-                requestAnimationFrame(tick);
-            });
-        }, {threshold:0.2});
-        cObs.observe(el);
-    });
-}
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAnimations);
-} else {
-    initAnimations();
-}
-})();
-</script>
-
-<script id="apna-smooth-scroll">
-(function() {
-    if ('ontouchstart' in window && navigator.maxTouchPoints > 0) return;
-    let currentY = window.scrollY;
-    let targetY = window.scrollY;
-    let isTicking = false;
-    let isWheeling = false;
-
-    window.addEventListener('scroll', function() {
-        if (!isWheeling) {
-            currentY = window.scrollY;
-            targetY = window.scrollY;
-        }
-    }, { passive: true });
-
-    window.addEventListener('wheel', function(e) {
-        if (e.ctrlKey || e.metaKey) return;
-        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
-        if (tag === 'textarea' || tag === 'select') return;
-        // Let nested scrollable containers scroll naturally
-        let el = e.target;
-        while (el && el !== document.body && el !== document.documentElement) {
-            const st = getComputedStyle(el);
-            if ((st.overflowY === 'auto' || st.overflowY === 'scroll') && el.scrollHeight > el.clientHeight) {
-                return;
-            }
-            el = el.parentElement;
-        }
-
-        e.preventDefault();
-        if (!isTicking) {
-            currentY = window.scrollY;
-            targetY = window.scrollY;
-        }
-        isWheeling = true;
-        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        targetY = Math.min(maxY, Math.max(0, targetY + e.deltaY));
-
-        if (!isTicking) {
-            isTicking = true;
-            requestAnimationFrame(step);
-        }
-    }, { passive: false });
-
-    function step() {
-        const diff = targetY - currentY;
-        if (Math.abs(diff) < 0.6) {
-            window.scrollTo({ top: targetY, behavior: 'instant' });
-            currentY = targetY;
-            isTicking = false;
-            isWheeling = false;
-            return;
-        }
-        currentY += diff * 0.12;
-        window.scrollTo({ top: currentY, behavior: 'instant' });
-        requestAnimationFrame(step);
-    }
-})();
-</script>
+        				</div>
+				</div>
+				<div class="elementor-element elementor-element-ef2d5cc elementor-widget elementor-widget-contact-list" data-id="ef2d5cc" data-element_type="widget" data-e-type="widget" data-widget_type="contact-list.default">
+				<div class="elementor-widget-container">
+					
+        <div class="contact-media text-left">
+    <ul class="list-unstyled mb-0 contact-info">
+                    <li class="d-flex">
+                                    <div  class="contact-icon">
+                        <i aria-hidden="true" class="flaticon flaticon-phone-call-2"></i>                    </div>
+                
+                <div class="contact-details">
+                                            <span class="contact-title d-block">Booking Call</span>
+                    
+                                            <a class="contact-text" href="tel:+15552345678">+1 (555) 234-5678</a>
+                                    </div>
+            </li>
+            </ul>
+</div>
 
 
-<script id="services-scroll-heading-reveal">
-document.addEventListener('DOMContentLoaded', function() {
-    const heading = document.getElementById('servicesScrollHeading');
-    if (!heading) return;
+        				</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-0e43413 e-con-full e-flex e-con e-child" data-id="0e43413" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+				<div class="elementor-element elementor-element-d3db6e0 elementor-widget elementor-widget-faltu-heading" data-id="d3db6e0" data-element_type="widget" data-e-type="widget" data-widget_type="faltu-heading.default">
+				<div class="elementor-widget-container">
+					    <div class="">
+        <h3 class="ht-heading  ">
+            Book a Handyman Service        </h3>
+    </div>
+    				</div>
+				</div>
+				<div class="elementor-element elementor-element-4f9a5b2 elementor-widget elementor-widget-shortcode" data-id="4f9a5b2" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-shortcode">
+<div class="wpcf7 no-js" id="wpcf7-f660-p5976-o1" lang="en-US" dir="ltr" data-wpcf7-id="660">
+<div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
+<form action="/#wpcf7-f660-p5976-o1" method="post" class="wpcf7-form init" aria-label="Contact form" novalidate="novalidate" data-status="init">
+<fieldset class="hidden-fields-container"><input type="hidden" name="_wpcf7" value="660" /><input type="hidden" name="_wpcf7_version" value="6.2.6" /><input type="hidden" name="_wpcf7_locale" value="en_US" /><input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f660-p5976-o1" /><input type="hidden" name="_wpcf7_container_post" value="5976" /><input type="hidden" name="_wpcf7_posted_data_hash" value="" />
+</fieldset>
+<div class="contact-form">
+  <div class="row">    
+    <div class="col-md-6 mb-3"><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text" aria-invalid="false" placeholder="Full Name" value="" type="text" name="your-name" /></span></div>
+    <div class="col-md-6 mb-3"><span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" aria-required="true" aria-invalid="false" placeholder="Email Address" value="" type="email" name="your-email" /></span></div>
+<div class="col-md-6 mb-3"><span class="wpcf7-form-control-wrap" data-name="tel-893"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-tel wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-tel" aria-required="true" aria-invalid="false" placeholder="Phone Number" value="" type="tel" name="tel-893" /></span></div>
+<div class="col-md-6 mb-3"><span class="wpcf7-form-control-wrap" data-name="menu-35"><select class="wpcf7-form-control wpcf7-select wpcf7-validates-as-required" aria-required="true" aria-invalid="false" name="menu-35"><option value="Type of service">Type of service</option><option value="Plumbing">Plumbing</option><option value="Electrical">Electrical</option><option value="Carpentry">Carpentry</option><option value="Installation">Installation</option><option value="Repairs">Repairs</option></select></span></div> 
+<div class="col-md-6 mb-3"><span class="wpcf7-form-control-wrap" data-name="menu-736"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="Service Address" value="" type="text" name="menu-736" /></span></div>        
+    <div class="col-md-6 mb-3"><span class="wpcf7-form-control-wrap" data-name="date-580"><input class="wpcf7-form-control wpcf7-date wpcf7-validates-as-required wpcf7-validates-as-date" aria-required="true" aria-invalid="false" value="" type="date" name="date-580" /></span></div>    
+    <div class="col-md-12 mb-3"><span class="wpcf7-form-control-wrap" data-name="your-message"><textarea cols="40" rows="10" maxlength="2000" class="wpcf7-form-control wpcf7-textarea" aria-invalid="false" placeholder="Additional Notes" name="your-message"></textarea></span></div>
+    <div class="col-md-12 mt-4"><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="Book a Handyman" /></div>
+    </div>
+  </div><div class="wpcf7-response-output" aria-hidden="true"></div>
+</form>
+</div>
+</div>
+						</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-82c0fe4 e-con-full light-bg e-flex e-con e-parent" data-id="82c0fe4" data-element_type="container" data-e-type="container" data-settings="{&quot;shape_divider_top&quot;:&quot;curve&quot;,&quot;shape_divider_top_negative&quot;:&quot;yes&quot;}">
+				<div class="elementor-shape elementor-shape-top" aria-hidden="true" data-negative="true">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+	<path class="elementor-shape-fill" d="M500,97C126.7,96.3,0.8,19.8,0,0v100l1000,0V1C1000,19.4,873.3,97.8,500,97z"/>
+</svg>		</div>
+		<div class="elementor-element elementor-element-600b1b2 e-grid e-con-full e-con e-child" data-id="600b1b2" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-5be86af elementor-widget elementor-widget-ht-anim-title" data-id="5be86af" data-element_type="widget" data-e-type="widget" data-widget_type="ht-anim-title.default">
+				<div class="elementor-widget-container">
+					        <div class="theme-title style-3  ">
+            <h2 class="slide-left">Our Handiwork</h2>
+            <div class="title-text-img slide-right">
+                <div class="title-icon">
+                    <img decoding="async" src="assets/images/media-55.webp" alt="Icon">                </div>
+                <h2>Done Right</h2>
+            </div>
+        </div>
+        				</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-e3519ce e-grid e-con-full e-con e-child" data-id="e3519ce" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-d201c37 elementor-widget elementor-widget-ht-case" data-id="d201c37" data-element_type="widget" data-e-type="widget" data-widget_type="ht-case.default">
+				<div class="elementor-widget-container">
+					<div class="row our-case-grid" style="margin-left:-15px; margin-right:-15px;"><div class="col-lg-6" style="padding-left:15px; padding-right:15px; margin-bottom:30px;"><div class="portfolio-item style-1">
+                    <div class="portfolio-image"><img loading="lazy" decoding="async" width="1200" height="800" src="assets/images/media-35.jpg" class="attachment-fixino-1200x800 size-fixino-1200x800 wp-image-15480" alt="" srcset="assets/images/media-35.jpg 1200w, assets/images/media-36.jpg 600w" sizes="(max-width: 1200px) 100vw, 1200px" /></div>
+                
+    <div class="portfolio-desc">
+            <div class="portfolio-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Faucet Leak Repair                </a>
+            </h4>
+        </div>
+    
+    <span class="portfolio-subtitle">
+                    Plumbing            </span>
+    </div>
+</div>
+</div><div class="col-lg-6" style="padding-left:15px; padding-right:15px; margin-bottom:30px;"><div class="portfolio-item style-1">
+                    <div class="portfolio-image"><img loading="lazy" decoding="async" width="1200" height="800" src="assets/images/media-39.jpg" class="attachment-fixino-1200x800 size-fixino-1200x800 wp-image-15482" alt="" srcset="assets/images/media-39.jpg 1200w, assets/images/media-40.jpg 600w" sizes="(max-width: 1200px) 100vw, 1200px" /></div>
+                
+    <div class="portfolio-desc">
+            <div class="portfolio-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    AC Service &amp; Repair                </a>
+            </h4>
+        </div>
+    
+    <span class="portfolio-subtitle">
+                    Air Conditioning            </span>
+    </div>
+</div>
+</div><div class="col-lg-6" style="padding-left:15px; padding-right:15px; margin-bottom:30px;"><div class="portfolio-item style-1">
+                    <div class="portfolio-image"><img loading="lazy" decoding="async" width="1200" height="800" src="assets/images/media-37.jpg" class="attachment-fixino-1200x800 size-fixino-1200x800 wp-image-15481" alt="" srcset="assets/images/media-37.jpg 1200w, assets/images/media-38.jpg 600w" sizes="(max-width: 1200px) 100vw, 1200px" /></div>
+                
+    <div class="portfolio-desc">
+            <div class="portfolio-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Wiring &amp; Switch Repair                </a>
+            </h4>
+        </div>
+    
+    <span class="portfolio-subtitle">
+                    Electrical            </span>
+    </div>
+</div>
+</div><div class="col-lg-6" style="padding-left:15px; padding-right:15px; margin-bottom:30px;"><div class="portfolio-item style-1">
+                    <div class="portfolio-image"><img loading="lazy" decoding="async" width="1200" height="800" src="assets/images/media-41.jpg" class="attachment-fixino-1200x800 size-fixino-1200x800 wp-image-15483" alt="" srcset="assets/images/media-41.jpg 1200w, assets/images/media-42.jpg 600w" sizes="(max-width: 1200px) 100vw, 1200px" /></div>
+                
+    <div class="portfolio-desc">
+            <div class="portfolio-title">
+            <h4>
+                <a href="#" 
+                   target="_self">
+                    Home Repairs &amp; Fixes                </a>
+            </h4>
+        </div>
+    
+    <span class="portfolio-subtitle">
+                    General            </span>
+    </div>
+</div>
+</div></div>				</div>
+				</div>
+				</div>
+				</div>
+		<!-- ================= STATS & EXPERIENCE BANNER (BG PIC + OVERLAY + EXPANDED CONTENT) ================= -->
+<section class="fx-experience-banner">
+    <div class="fx-exp-overlay"></div>
+    <div class="fx-exp-corner-shape"></div>
+    <div class="fx-exp-container">
+        <div class="fx-exp-content">
+            <div class="theme-title style-1 text-white">
+                <div class="ht-subtitle"><h6>20+ Years of Excellence</h6></div>
+                <h2 class="text-anime-style">Trusted Home Experts Delivering <span class="title-sub">Lasting Results</span></h2>
+            </div>
 
-    const words = heading.textContent.trim().split(/\s+/);
-    const splitIdx = Math.max(0, words.findIndex(w => w.toLowerCase().startsWith('that')));
-    heading.innerHTML = words.map((w, idx) =>
-        '<span class="scroll-word' + (idx >= splitIdx ? ' scroll-word-light' : ' active') + '">' + w + '</span>'
-    ).join(' ');
-    const lightSpans = heading.querySelectorAll('.scroll-word-light');
+            <p class="fx-exp-desc">
+                From urgent plumbing leaks and electrical upgrades to full home maintenance and custom renovations, our licensed technicians deliver fast, clean, and reliable craftsmanship backed by an ironclad satisfaction guarantee.
+            </p>
 
-    function updateWords() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-        const progress = Math.min(1, Math.max(0, scrollTop / 240));
-        const activeCount = Math.round(progress * lightSpans.length);
-        lightSpans.forEach((sp, idx) => {
-            if (idx < activeCount) sp.classList.add('active');
-            else sp.classList.remove('active');
-        });
-    }
+            <div class="fx-exp-stats-grid">
+                <div class="fx-stat-card">
+                    <div class="fx-stat-icon"><i aria-hidden="true" class="flaticon flaticon-review"></i></div>
+                    <div class="fx-stat-text">
+                        <div class="fx-stat-num">99.9<span>%</span></div>
+                        <div class="fx-stat-lbl">Customer Satisfaction</div>
+                    </div>
+                </div>
+                <div class="fx-stat-card">
+                    <div class="fx-stat-icon"><i aria-hidden="true" class="flaticon flaticon-home-repair"></i></div>
+                    <div class="fx-stat-text">
+                        <div class="fx-stat-num">15,000<span>+</span></div>
+                        <div class="fx-stat-lbl">Jobs Completed</div>
+                    </div>
+                </div>
+                <div class="fx-stat-card">
+                    <div class="fx-stat-icon"><i aria-hidden="true" class="flaticon flaticon-phone-call-2"></i></div>
+                    <div class="fx-stat-text">
+                        <div class="fx-stat-num">24<span>/7</span></div>
+                        <div class="fx-stat-lbl">Emergency Support</div>
+                    </div>
+                </div>
+            </div>
 
-    window.addEventListener('scroll', updateWords, { passive: true });
-    window.addEventListener('resize', updateWords, { passive: true });
-    updateWords();
-});
-</script>
+            <div class="fx-exp-actions">
+                <a class="faltu-btn primary-btn" href="#">
+                    <span class="btn-icon">
+                        <i class="flaticon flaticon-right-arrow-1"></i>
+                        <i class="flaticon flaticon-right-arrow-1"></i>
+                    </span>
+                    <span class="btn-text">Book A Service Today</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 
-</body>
-</html> 

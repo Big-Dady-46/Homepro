@@ -1447,7 +1447,8 @@ a, button, .btn, input, textarea, select, input[type="submit"],
 
 
 
-/* ===== UNIVERSAL DIRECTIONAL ENTRANCE ANIMATIONS (SAFE - NO CLIP-PATH HIDING) ===== */
+
+/* ===== UNIVERSAL DIRECTIONAL ENTRANCE ANIMATIONS (SAFE + HOVER-COMPATIBLE) ===== */
 .apna-reveal {
     opacity: 0;
     transform: translateY(34px);
@@ -1456,47 +1457,55 @@ a, button, .btn, input, textarea, select, input[type="submit"],
 }
 .apna-reveal.apna-section-up {
     opacity: 0;
-    transform: translateY(52px);
-    transition: opacity 0.82s cubic-bezier(0.22,1,0.36,1), transform 0.82s cubic-bezier(0.22,1,0.36,1) !important;
+    transform: translateY(50px);
+    transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1) !important;
 }
 .apna-reveal.apna-from-left {
-    transform: translateX(-44px) !important;
+    transform: translateX(-44px);
 }
 .apna-reveal.apna-from-right {
-    transform: translateX(44px) !important;
+    transform: translateX(44px);
 }
 .apna-reveal.apna-from-up {
-    transform: translateY(-34px) !important;
+    transform: translateY(-34px);
 }
 .apna-reveal.apna-img-blur-left {
     opacity: 0;
     filter: blur(14px);
-    transform: translateX(-48px) scale(0.96) !important;
-    transition: opacity 0.88s cubic-bezier(0.22,1,0.36,1), transform 0.88s cubic-bezier(0.22,1,0.36,1), filter 0.88s cubic-bezier(0.22,1,0.36,1) !important;
+    transform: translateX(-48px) scale(0.96);
+    transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1), transform 0.85s cubic-bezier(0.22,1,0.36,1), filter 0.85s cubic-bezier(0.22,1,0.36,1) !important;
 }
 .apna-reveal.apna-img-blur-right {
     opacity: 0;
     filter: blur(14px);
-    transform: translateX(48px) scale(0.96) !important;
-    transition: opacity 0.88s cubic-bezier(0.22,1,0.36,1), transform 0.88s cubic-bezier(0.22,1,0.36,1), filter 0.88s cubic-bezier(0.22,1,0.36,1) !important;
+    transform: translateX(48px) scale(0.96);
+    transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1), transform 0.85s cubic-bezier(0.22,1,0.36,1), filter 0.85s cubic-bezier(0.22,1,0.36,1) !important;
 }
 .apna-reveal.apna-visible {
-    opacity: 1 !important;
-    filter: blur(0px) !important;
-    transform: translate(0, 0) scale(1) !important;
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate(0, 0) scale(1);
 }
-/* Safety: headings must never stay clipped or invisible */
 .theme-title h1, .theme-title h2, .theme-title h3,
 .about-scroll-heading, .services-scroll-heading, .projects-scroll-heading, .blog-scroll-heading {
     clip-path: none !important;
     visibility: visible !important;
 }
-.apna-delay-1 { transition-delay: 0.08s !important; }
-.apna-delay-2 { transition-delay: 0.16s !important; }
-.apna-delay-3 { transition-delay: 0.24s !important; }
-.apna-delay-4 { transition-delay: 0.32s !important; }
-.apna-delay-5 { transition-delay: 0.40s !important; }
-.apna-delay-6 { transition-delay: 0.48s !important; }
+
+/* Global Smooth Hover Transitions on All Cards, Borders, Shadows & Text */
+.service-item.style-2, .service-item.style-2 *,
+.service-item.style-2 .service-image, .service-item.style-2 .service-image img,
+.proj-clean-card, .proj-clean-card *,
+.portfolio-item, .portfolio-item *,
+.post-item, .post-item *,
+.team-member, .team-member *,
+.kf-feat-item, .kf-feat-item *,
+.step-card, .step-card *,
+.why-clean-list li, .why-clean-list li *,
+.fx-stat-card, .fx-stat-card *,
+.review-card, .review-card * {
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
 
 /* Connecting Dots Constellation Canvas */
 .apna-dots-canvas {
@@ -4696,7 +4705,13 @@ function initAnimations() {
     var allObserved = [];
 
     function markVisible(el) {
+        if (el.dataset.apnaDone) return;
+        el.dataset.apnaDone = '1';
         el.classList.add('apna-visible');
+        setTimeout(function() {
+            el.classList.remove('apna-reveal', 'apna-visible', 'apna-section-up', 'apna-from-left', 'apna-from-right', 'apna-from-up', 'apna-img-blur-left', 'apna-img-blur-right');
+            el.style.transitionDelay = '';
+        }, 950);
     }
 
     var revealObs = new IntersectionObserver(function(entries, obs) {
@@ -4735,8 +4750,7 @@ function initAnimations() {
     /* 1. WHOLE SECTIONS: Fade up from bottom to top */
     document.querySelectorAll(
         'section:not([class*="hero-banner"]), ' +
-        '.elementor-5976 > .e-parent:not(.elementor-element-868c1c6):not(.elementor-element-d5b5ee7):not(.elementor-element-1e69975):not(.elementor-element-e8fa7a5), ' +
-        '.sd-section'
+        '.elementor-5976 > .e-parent:not(.elementor-element-868c1c6):not(.elementor-element-d5b5ee7):not(.elementor-element-1e69975):not(.elementor-element-e8fa7a5)'
     ).forEach(function(sec) {
         if (seen.has(sec)) return;
         seen.add(sec);
@@ -4745,7 +4759,7 @@ function initAnimations() {
         revealObs.observe(sec);
     });
 
-    /* 2. SCROLL-REVEAL HEADINGS (safe slide-up + fade, never hidden) */
+    /* 2. SCROLL-REVEAL HEADINGS */
     collect('#aboutScrollHeading, #servicesScrollHeading, #projectsScrollHeading, #blogScrollHeading, .about-scroll-heading, .services-scroll-heading, .projects-scroll-heading, .blog-scroll-heading', '', 0.12);
 
     /* 3. ALL SECTION HEADINGS (.theme-title) */
@@ -4775,9 +4789,8 @@ function initAnimations() {
         }
     });
 
-    /* 4. ALL CONTENT IMAGES: Side-slide + blur-to-sharp alternating left/right */
+    /* 4. STANDALONE VISIBLE IMAGES: Side-slide + blur-to-sharp (NOT .service-image img!) */
     var imgSelector = [
-        '.service-image img',
         '.portfolio-image img',
         '.post-image img',
         '.about-who-photo',
@@ -4787,8 +4800,6 @@ function initAnimations() {
         '.why-img-frame img',
         '.proj-experts-collage img',
         '.fx-exp-right img',
-        '.sd-overview-img img',
-        '.sd-gallery-img img',
         '.elementor-element-adb99f1 img'
     ].join(', ');
     var imgIdx = 0;
@@ -4803,7 +4814,7 @@ function initAnimations() {
         revealObs.observe(img);
     });
 
-    /* 5. CARDS, COLUMNS, GRIDS & BUTTONS */
+    /* 5. CARDS, COLUMNS, GRIDS & FOOTER */
     collectGrid('.service-item');
     collectGrid('.portfolio-item');
     collectGrid('.post-item');
@@ -4816,18 +4827,16 @@ function initAnimations() {
     collectGrid('.proj-clean-card');
     collectGrid('.proj-checks-grid .proj-check-item');
     collectGrid('.team-swiper .swiper-slide');
-    collectGrid('.sd-include-card');
-    collectGrid('.sd-other-card');
-    collect('.why-choose-left, .kf-top-left, .about-who-left, .proj-experts-collage, .contact-info-col, .sd-overview-left', 'apna-from-left');
-    collect('.why-choose-right, .kf-top-right, .about-who-right, .proj-experts-content, .contact-form-col, .sd-overview-right', 'apna-from-right');
+    collect('.why-choose-left, .kf-top-left, .about-who-left, .proj-experts-collage, .contact-info-col', 'apna-from-left');
+    collect('.why-choose-right, .kf-top-right, .about-who-right, .proj-experts-content, .contact-form-col', 'apna-from-right');
     collect('#colophon .elementor-element-39c6e09', '');
     collectGrid('#colophon .e-con-inner > .e-con-child');
 
-    /* 6. FALLBACK VISIBILITY CHECK (guarantees nothing stays stuck invisible) */
+    /* 6. FALLBACK VISIBILITY CHECK */
     function checkAllVisible() {
         var vh = window.innerHeight || document.documentElement.clientHeight;
         allObserved.forEach(function(el) {
-            if (el.classList.contains('apna-visible')) return;
+            if (el.dataset.apnaDone) return;
             var rect = el.getBoundingClientRect();
             if (rect.top < vh + 60) {
                 markVisible(el);
@@ -4841,7 +4850,7 @@ function initAnimations() {
     window.addEventListener('scroll', checkAllVisible, { passive: true });
     window.addEventListener('load', checkAllVisible);
 
-    /* 7. CONNECTING DOTS CONSTELLATION EFFECT ON HERO BANNERS & DARK SECTIONS */
+    /* 7. CONNECTING DOTS CONSTELLATION EFFECT */
     function attachDotsCanvas(container, dotColor, lineColor, count) {
         if (!container || container.querySelector('.apna-dots-canvas')) return;
         var cs = getComputedStyle(container);
@@ -4909,7 +4918,7 @@ function initAnimations() {
     }
 
     document.querySelectorAll(
-        '.about-hero-banner, .services-hero-banner, .projects-hero-banner, .blog-hero-banner, .contact-hero-banner, .sd-hero-banner, .elementor-element-868c1c6'
+        '.about-hero-banner, .services-hero-banner, .projects-hero-banner, .blog-hero-banner, .contact-hero-banner, .elementor-element-868c1c6'
     ).forEach(function(el) {
         attachDotsCanvas(el, 'rgba(247, 195, 85, 0.55)', 'rgba(255, 255, 255, ALPHA)', 26);
     });
