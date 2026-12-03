@@ -1518,18 +1518,24 @@ a, button, .btn, input, textarea, select, input[type="submit"],
 }
 
 /* Word-by-Word Left-Slide Entrance for Scroll Headings */
+@keyframes swSlideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-34px) translateY(8px);
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+        filter: blur(0px);
+    }
+}
 .scroll-word-anim {
     display: inline-block;
     opacity: 0;
-    transform: translateX(-26px);
-    filter: blur(4px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    will-change: opacity, transform, filter;
 }
 .scroll-word-anim.sw-in {
-    opacity: 1 !important;
-    transform: translateX(0) !important;
-    filter: blur(0px) !important;
+    animation: swSlideInLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 </style>
 <style id="orig-footer-css">
@@ -4777,7 +4783,7 @@ function initAnimations() {
     /* 2. SCROLL-REVEAL HEADINGS (word-by-word left slide below) */
 
 
-    /* 2b. WORD-BY-WORD LEFT-SLIDE ENTRANCE FOR SCROLL HEADINGS */
+        /* 2b. WORD-BY-WORD LEFT-SLIDE ENTRANCE FOR SCROLL HEADINGS */
     var swHeadings = document.querySelectorAll('#aboutScrollHeading, #servicesScrollHeading, #projectsScrollHeading, #blogScrollHeading, .about-scroll-heading, .services-scroll-heading, .projects-scroll-heading, .blog-scroll-heading');
     swHeadings.forEach(function(h) {
         if (h.dataset.swAnimInit) return;
@@ -4794,10 +4800,21 @@ function initAnimations() {
             }
             spans.forEach(function(sp, idx) {
                 sp.classList.add('scroll-word-anim');
-                sp.style.transitionDelay = (idx * 0.055) + 's';
+                sp.style.animationDelay = (idx * 0.055) + 's';
             });
+            var triggered = false;
             function triggerWords() {
+                if (triggered) return;
+                triggered = true;
                 spans.forEach(function(sp) { sp.classList.add('sw-in'); });
+            }
+            function checkH() {
+                if (triggered) return;
+                var r = h.getBoundingClientRect();
+                var vh = window.innerHeight || document.documentElement.clientHeight;
+                if (r.top < vh * 0.94 && r.bottom > 0) {
+                    triggerWords();
+                }
             }
             var swObs = new IntersectionObserver(function(entries, obs) {
                 entries.forEach(function(entry) {
@@ -4806,16 +4823,16 @@ function initAnimations() {
                         obs.unobserve(h);
                     }
                 });
-            }, { threshold: 0.05, rootMargin: '60px 0px 40px 0px' });
+            }, { threshold: 0.05 });
             swObs.observe(h);
-            var r = h.getBoundingClientRect();
-            if (r.top < (window.innerHeight || document.documentElement.clientHeight) + 60) {
-                setTimeout(triggerWords, 80);
-            }
-            setTimeout(triggerWords, 1400);
+            window.addEventListener('scroll', checkH, { passive: true });
+            requestAnimationFrame(checkH);
         }
-        setTimeout(prepWords, 30);
+        setTimeout(prepWords, 20);
     });
+
+
+
 
     /* 3. ALL SECTION HEADINGS (.theme-title) */
     document.querySelectorAll('.theme-title').forEach(function(block) {
