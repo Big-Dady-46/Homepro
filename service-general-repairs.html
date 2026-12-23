@@ -2074,100 +2074,244 @@ html.lenis-smooth-active { scroll-behavior: auto !important; }
         </div>
     </div>
 </section>
-<section id="why-choose-us" class="why-choose-us-section">
-    <div class="why-choose-container">
-        <div class="why-choose-left">
-            <div class="theme-title style-1">
-                <div class="ht-subtitle"><h6>What's Included</h6></div>
-                <h2 class="text-anime-style">Complete Solutions For <span class="title-sub">Home Repairs</span></h2>
-            </div>
-            <p class="why-description">Every repair is completed using durable materials, clean workmanship, and upfront pricing with zero hidden fees.</p>
-
-            <ul class="why-clean-list">
-                <li class="active" data-img="assets/images/media-53.jpg">
-                    <span class="why-list-left">
-                        <span class="why-check-dot"><i class="fa-solid fa-check"></i></span>
-                        <span class="why-list-title">Drywall Patching &amp; Seamless Texture</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-right why-list-arrow"></i>
-                </li>
-                <li data-img="assets/images/media-35.jpg">
-                    <span class="why-list-left">
-                        <span class="why-check-dot"><i class="fa-solid fa-check"></i></span>
-                        <span class="why-list-title">Door Alignment, Hinges &amp; Locksets</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-right why-list-arrow"></i>
-                </li>
-                <li data-img="assets/images/media-39.jpg">
-                    <span class="why-list-left">
-                        <span class="why-check-dot"><i class="fa-solid fa-check"></i></span>
-                        <span class="why-list-title">Faucet, Drain &amp; Plumbing Fixes</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-right why-list-arrow"></i>
-                </li>
-                <li data-img="assets/images/media-37.jpg">
-                    <span class="why-list-left">
-                        <span class="why-check-dot"><i class="fa-solid fa-check"></i></span>
-                        <span class="why-list-title">Switches, Outlets &amp; Light Fixtures</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-right why-list-arrow"></i>
-                </li>
-                <li data-img="assets/images/media-41.jpg">
-                    <span class="why-list-left">
-                        <span class="why-check-dot"><i class="fa-solid fa-check"></i></span>
-                        <span class="why-list-title">Trim, Baseboards &amp; Caulking</span>
-                    </span>
-                    <i class="fa-solid fa-arrow-right why-list-arrow"></i>
-                </li>
-            </ul>
+<style id="svc-trio-cards-css">
+.svc-trio-section {
+    background: #f8fafb;
+    padding: 90px 20px;
+    position: relative;
+}
+.svc-trio-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+/* Native .theme-title.style-1 controls heading & subtitle identically */
+.svc-trio-head {
+    max-width: 760px;
+    margin: 0 auto 52px;
+}
+.svc-trio-head .svc-trio-desc {
+    max-width: 620px;
+    margin: 14px auto 0;
+    color: #5b6b7c;
+    font-size: 16px;
+    line-height: 1.65;
+}
+.svc-trio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+.svc-trio-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #d9e4ec;
+    border-top: 3px solid #F7C355;
+    border-radius: 26px;
+    padding: 38px 34px 36px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(20, 87, 129, 0.05);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.svc-trio-card::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 76px;
+    height: 76px;
+    background: #f8fafb;
+    border-top: 1px solid #d9e4ec;
+    border-left: 1px solid #d9e4ec;
+    border-top-left-radius: 28px;
+    z-index: 1;
+    transition: border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.svc-trio-card.is-featured,
+.svc-trio-card:hover {
+    background: #145781 !important;
+    border-color: #145781 !important;
+    box-shadow: 0 18px 40px rgba(20, 87, 129, 0.22) !important;
+}
+.svc-trio-card:hover {
+    transform: translateY(-7px) !important;
+}
+.svc-trio-card.is-featured::after,
+.svc-trio-card:hover::after {
+    border-top-color: #145781 !important;
+    border-left-color: #145781 !important;
+}
+.svc-trio-card.is-featured:hover {
+    background: #10496d !important;
+    border-color: #10496d !important;
+}
+.svc-trio-card.is-featured:hover::after {
+    border-top-color: #10496d !important;
+    border-left-color: #10496d !important;
+}
+.svc-trio-body {
+    position: relative;
+    z-index: 2;
+}
+.svc-trio-card h3 {
+    position: relative;
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #145781 !important;
+    letter-spacing: -0.2px;
+    transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.svc-trio-card h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 34px;
+    height: 3px;
+    border-radius: 3px;
+    background: #F7C355;
+    transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.svc-trio-card:hover h3::after {
+    width: 54px;
+}
+.svc-trio-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #526273;
+    max-width: 92%;
+    transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.svc-trio-icon {
+    position: relative;
+    z-index: 2;
+    width: 68px;
+    height: 68px;
+    margin-top: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: #145781;
+    transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.svc-trio-icon i {
+    font-size: 54px;
+    line-height: 1;
+    display: block;
+    color: inherit;
+    transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.svc-trio-num {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 3;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e9f1f6;
+    color: #145781;
+    border: 1px solid rgba(20, 87, 129, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    transition: background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.svc-trio-card.is-featured h3,
+.svc-trio-card:hover h3 {
+    color: #ffffff !important;
+}
+.svc-trio-card.is-featured p,
+.svc-trio-card:hover p {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+.svc-trio-card.is-featured .svc-trio-icon,
+.svc-trio-card:hover .svc-trio-icon {
+    color: #ffffff !important;
+    transform: translateY(-3px) scale(1.04) !important;
+}
+.svc-trio-card.is-featured .svc-trio-num,
+.svc-trio-card:hover .svc-trio-num {
+    background: #F7C355 !important;
+    color: #ffffff !important;
+    border-color: #F7C355 !important;
+}
+.svc-trio-card:hover .svc-trio-num {
+    transform: scale(1.08) !important;
+}
+@media (max-width: 991px) {
+    .svc-trio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 640px) {
+    .svc-trio-section {
+        padding: 64px 16px;
+    }
+    .svc-trio-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .svc-trio-card {
+        min-height: 255px;
+        padding: 30px 26px;
+    }
+}
+</style>
+<section id="why-choose-us" class="svc-trio-section">
+    <div class="svc-trio-container">
+        <div class="theme-title style-1 text-center svc-trio-head">
+            <div class="ht-subtitle"><h6>What's Included</h6></div>
+            <h2 class="text-anime-style">Complete Solutions For <span class="title-sub">Home Repairs</span></h2>
+            <p class="svc-trio-desc">Every repair is completed using durable materials, clean workmanship, and upfront pricing with zero hidden fees.</p>
         </div>
-
-        <div class="why-choose-right">
-            <div class="why-img-frame">
-                <img decoding="async" loading="lazy" id="whyMainImg" src="assets/images/media-53.jpg" alt="Why Choose Us" class="why-photo">
-                <img decoding="async" loading="lazy" id="whyOverlayImg" src="assets/images/media-53.jpg" alt="" class="why-photo why-photo-overlay">
-            </div>
+        <div class="svc-trio-grid">
+            <article class="svc-trio-card">
+                <div class="svc-trio-body">
+                    <h3>Home Repairs</h3>
+                    <p>Drywall patching, seamless texture, door alignment, hinges, and locksets fixed cleanly on the first visit.</p>
+                </div>
+                <div class="svc-trio-icon" aria-hidden="true"><i class="flaticon flaticon-home-repair"></i></div>
+                <span class="svc-trio-num">01</span>
+            </article>
+            <article class="svc-trio-card is-featured">
+                <div class="svc-trio-body">
+                    <h3>Plumbing & Electrical</h3>
+                    <p>Faucet, drain, and minor plumbing fixes alongside switches, outlets, and light fixture replacements.</p>
+                </div>
+                <div class="svc-trio-icon" aria-hidden="true"><i class="flaticon flaticon-plumbing-maintenance"></i></div>
+                <span class="svc-trio-num">02</span>
+            </article>
+            <article class="svc-trio-card">
+                <div class="svc-trio-body">
+                    <h3>Trim & Finishing</h3>
+                    <p>Baseboards, interior trim carpentry, and waterproof caulking to restore crisp, lasting edges.</p>
+                </div>
+                <div class="svc-trio-icon" aria-hidden="true"><i class="flaticon flaticon-carpentry"></i></div>
+                <span class="svc-trio-num">03</span>
+            </article>
         </div>
     </div>
 </section>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const items = document.querySelectorAll('.why-clean-list li');
-    const mainImg = document.getElementById('whyMainImg');
-    const overlayImg = document.getElementById('whyOverlayImg');
-    let swapTimer = null;
-    if (items.length && mainImg && overlayImg) {
-        let currentSrc = mainImg.getAttribute('src');
-        items.forEach(item => {
-            const src = item.getAttribute('data-img');
-            if (src) { const p = new Image(); p.src = src; }
-            const activate = function() {
-                items.forEach(i => i.classList.remove('active'));
-                item.classList.add('active');
-                const newSrc = item.getAttribute('data-img');
-                if (newSrc && currentSrc !== newSrc) {
-                    currentSrc = newSrc;
-                    if (swapTimer) clearTimeout(swapTimer);
-                    overlayImg.style.transition = 'none';
-                    overlayImg.setAttribute('src', newSrc);
-                    overlayImg.style.clipPath = 'circle(0% at 100% 100%)';
-                    overlayImg.style.transform = 'scale(1.06)';
-                    void overlayImg.offsetWidth;
-                    overlayImg.style.transition = 'clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
-                    overlayImg.style.clipPath = 'circle(150% at 100% 100%)';
-                    overlayImg.style.transform = 'scale(1)';
-                    swapTimer = setTimeout(() => {
-                        mainImg.setAttribute('src', newSrc);
-                    }, 400);
-                }
-            };
-            item.addEventListener('mouseenter', activate);
-            item.addEventListener('click', activate);
-        });
-    }
-});
-</script>
 
 <style>
 .elementor-element-e8fa7a5 { display: none !important; }
@@ -2367,14 +2511,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="step-card">
                     <div class="step-circle-wrap">
                         <span class="step-badge">01</span>
-                        <div class="step-circle">
-                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#145781" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="11" y="8" width="30" height="36" rx="4"/>
-                                <path d="M19 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/>
-                                <path d="M18 19h16M18 27h16M18 35h10"/>
-                                <path d="M33 33l3 3 5-6"/>
-                            </svg>
-                        </div>
+                        <div class="step-circle"><i class="flaticon flaticon-schedule" aria-hidden="true"></i></div>
                     </div>
                     <h4>Tell Us What Needs Fixing</h4>
                     <p>Share your repair list online or by phone for a fast, clear estimate.</p>
@@ -2383,13 +2520,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="step-card">
                     <div class="step-circle-wrap">
                         <span class="step-badge">02</span>
-                        <div class="step-circle">
-                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#145781" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17 24v16H11V24h6z"/>
-                                <path d="M17 24l6-11a3 3 0 0 1 5.5 1.7V21h9a3 3 0 0 1 2.9 3.7l-2.6 11A3 3 0 0 1 34.9 38H17"/>
-                                <path d="M34 9l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/>
-                            </svg>
-                        </div>
+                        <div class="step-circle"><i class="flaticon flaticon-check-mark" aria-hidden="true"></i></div>
                     </div>
                     <h4>Pick Your Time Slot</h4>
                     <p>Choose same-day or next-day arrival that fits your schedule.</p>
@@ -2398,13 +2529,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="step-card">
                     <div class="step-circle-wrap">
                         <span class="step-badge">03</span>
-                        <div class="step-circle">
-                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#145781" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M33 11a7 7 0 0 0-9.4 9.4L12 32a3 3 0 1 0 4.2 4.2l11.6-11.6A7 7 0 0 0 37.2 15l-4.2 4.2-3.5-3.5L33 11z"/>
-                                <path d="M16 14l4 4M35 33l4 4"/>
-                                <circle cx="38" cy="36" r="4"/>
-                            </svg>
-                        </div>
+                        <div class="step-circle"><i class="flaticon flaticon-repair-service" aria-hidden="true"></i></div>
                     </div>
                     <h4>Expert Repair Execution</h4>
                     <p>Our licensed handyman arrives equipped and fixes everything cleanly.</p>
@@ -2413,13 +2538,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="step-card">
                     <div class="step-circle-wrap">
                         <span class="step-badge">04</span>
-                        <div class="step-circle">
-                            <svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#145781" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 24L26 10l17 14"/>
-                                <path d="M14 21v19h24V21"/>
-                                <path d="M21 30l3.5 3.5 7-7"/>
-                            </svg>
-                        </div>
+                        <div class="step-circle"><i class="flaticon flaticon-award" aria-hidden="true"></i></div>
                     </div>
                     <h4>Final Quality Walkthrough</h4>
                     <p>We test every repair with you and back our work 100%.</p>
@@ -2458,9 +2577,12 @@ document.addEventListener('DOMContentLoaded', function() {
     box-shadow: 0 14px 34px rgba(247, 195, 85, 0.18);
     transform: translateY(-4px);
 }
+.step-circle i { font-size: 46px; line-height: 1; color: #145781; display: block; transition: color 0.32s ease, transform 0.32s ease; }
+.step-card:nth-child(1) .step-circle i, .step-card:nth-child(2) .step-circle i { font-size: 40px; }
+.step-card:hover .step-circle i { transform: scale(1.08); color: #F7C355; }
 .step-badge {
     position: absolute; top: 2px; right: 4px; width: 40px; height: 40px; border-radius: 50%;
-    background: #F7C355; color: #145781;
+    background: #F7C355; color: #ffffff;
     font-family: var(--faltu-typography-body-font-family, 'Mona Sans', sans-serif);
     font-size: 14px; font-weight: 500;
     display: flex; align-items: center; justify-content: center;
@@ -3156,6 +3278,7 @@ function initAnimations() {
     collectGrid('.portfolio-item');
     collectGrid('.post-item');
     collectGrid('.step-card');
+    collectGrid('.svc-trio-card');
     collectGrid('.kf-feat-item');
     collectGrid('.kf-stat-block', 'apna-from-right');
     collectGrid('.fx-stat-card');
