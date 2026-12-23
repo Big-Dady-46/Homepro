@@ -34,8 +34,26 @@
                 ...optionsData
             };
 
-            new Swiper(swiper, options);
+            const instance = new Swiper(swiper, options);
             swiper.classList.add("swiper-initialized");
+
+            // Ensure cloned loop slides and their media never stay hidden by scroll-reveal classes
+            swiper.querySelectorAll(".swiper-slide, .swiper-slide img").forEach((el) => {
+                el.classList.remove(
+                    "apna-reveal",
+                    "apna-img-blur-left",
+                    "apna-img-blur-right",
+                    "apna-from-left",
+                    "apna-from-right",
+                    "apna-from-up",
+                    "apna-section-up"
+                );
+                el.style.removeProperty("transition-delay");
+            });
+
+            if (instance && typeof instance.update === "function") {
+                instance.update();
+            }
         });
     }
 

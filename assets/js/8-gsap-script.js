@@ -125,19 +125,46 @@
 
   // 2. Lenis Smooth Scroll Setup
   const initLenis = () => {
-    if (typeof Lenis !== "undefined" && window.innerWidth > 768) {
+    if (typeof Lenis !== "undefined" && !window.lenis) {
       const lenis = new Lenis({
-        duration: 1.2,
+        duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
+        wheelMultiplier: 1,
         smoothTouch: false,
       });
 
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
+      window.lenis = lenis;
+      document.documentElement.classList.add("lenis-smooth-active");
 
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      if (typeof ScrollTrigger !== "undefined") {
+        lenis.on("scroll", ScrollTrigger.update);
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+      }
+
+      if (typeof gsap !== "undefined") {
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (time) => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      }
+
+      // Smooth anchor link scrolling via Lenis
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const id = this.getAttribute("href");
+          if (!id || id === "#") return;
+          const target = document.querySelector(id);
+          if (target) {
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -80, duration: 1.0 });
+          }
+        });
+      });
     }
   };
 
